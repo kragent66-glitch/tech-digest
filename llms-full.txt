@@ -2098,6 +2098,79 @@ GenLayer's project boilerplate for building "intelligent contracts" on their blo
 **Why it matters.** The stories today paint a picture of an industry simultaneously consolidating (Stripe buying OpenRouter at $7B+), exposing its vulnerabilities (Microsoft's 8-month Copilot patch delay), and building the tooling layer that will determine which AI agents actually ship to production (the skills explosion, orchestration frameworks, memory systems). The Samsung foundry price hikes and Fractile's $6.5B valuation remind us that the physical infrastructure — the chips and the foundries — remains the bottleneck. And the GitHub Trending data makes one thing clear: the market has moved past "build one agent" to "manage a fleet of agents." The winners will be those who own the metering, routing, memory, and orchestration layers — not just the models themselves.
 
 
+## GLM-5.4 and the Loop Transformer: How Z.ai Buys Reasoning Depth Without More Parameters
+Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-11-29.html
+# GLM-5.4 and the Loop Transformer: How Z.ai Buys Reasoning Depth Without More Parameters
+
+Z.ai released GLM-5.4 on November 23, 2026, and it is the first flagship model built on what the company calls a Loop Transformer: 28 layers of its existing 750B-scale GLM-5 base run twice per forward pass, reusing the same weights. The pitch is that extra computation during the forward pass can substitute for extra parameters, and Z.ai says the result reaches the intelligence of models in the 2T to 3T range while keeping deployment costs close to its predecessor. That claim matters beyond one Chinese lab. If depth can be looped into an already-trained model for roughly 10% more training compute, the industry's default answer to "make it smarter" stops being "train a bigger model" and starts being "spend more compute per token." The catch, which Z.ai states in its own announcement, is that the model gets stuck in long "marathon thinking" loops, and the first independent benchmark run shows exactly what that costs: it finished 7th of 19 models on coding while taking 431 minutes against 109 for Gemini 4 Neon.
+
+## What Z.ai actually shipped
+
+The [GLM-5.4 technical post](https://z.ai/blog/glm-5.4) describes a model adapted from the pre-trained GLM-5 base rather than trained from scratch. Z.ai validated the loop architecture progressively across 1B, 4B, 30B and 750B base models before committing the flagship to it, which is the right order of operations for an architectural bet this large. The model adds vision, a 1M-token context path, and a marketing frame the company calls "Generalized Coding": code as the substrate for building video, games, CAD models and 3D scenes, not just software.
+
+Availability is narrow. As of launch, GLM-5.4 runs only inside Z.ai's own surfaces: the GLM Coding Plan, the [ZCode](https://zcode.z.ai/en) desktop agent harness, and Z.ai Chat. The pay-as-you-go [API](https://z.ai/model-api) is marked coming soon, and the weights are promised for open release "after completing necessary safety hardening" with no date attached. [DataCamp's launch review](https://www.datacamp.com/blog/glm-5-4) notes there was no model card, no Hugging Face repository and no developer documentation entry on release day. For a model being described as the leading open release of the week, that is a meaningful distinction: it behaves like an open model and is licensed like a closed one, for now.
+
+## How a loop transformer works
+
+A standard transformer runs each layer once per forward pass. A loop transformer runs a block of weight-shared layers several times, with each pass refining the hidden states left by the previous one. Parameter count stays fixed; effective depth and the amount of computation per token go up. The idea is not new. The 2018 [Universal Transformer](https://arxiv.org/abs/1807.03819) proposed exactly this weight-shared depth, and later work on recurrent depth showed gains at small scale.
+
+What stalled the approach is a training economics problem. Looped models trained from scratch trail unshared models at the same pre-training compute budget, so there was never a cheap moment to adopt one. Z.ai's move is to skip that problem entirely by converting an already-trained base through continued training. The company states this plainly in its post, and it is the most commercially interesting part of the release: instead of paying for a larger pre-training run, you pay a smaller continued-training bill to raise the ceiling of weights you already own.
+
+The [MarkTechPost breakdown](https://marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer) puts the shape of it at 28 layers looped twice at 750B scale. Z.ai has not published an active parameter count for the mixture-of-experts model, nor an official context window, though the blog discusses deployment at 1M tokens.
+
+## The engineering that makes looping servable
+
+Looping is easy to describe and hard to serve. Three changes in GLM-5.4 are worth understanding because they are what separate a research demo from a product.
+
+**Gated progressive updates.** When you convert middle layers of a trained model into a multi-pass loop and simply overwrite hidden states, activation norms blow up across iterations, and downstream layers receive values outside the distribution they were trained on. GLM-5.4 adds independent per-token gates for each iteration that control how much of the candidate update is written back into the residual stream. After training, the gates divide the labor on their own: the first pass builds global context and writes conservatively, the second pass opens the gates and writes full updates. The gates also respond to token difficulty, writing more aggressively on the first pass for harder tokens.
+
+**Hybrid KV cache.** The naive version of looping keeps a full key-value cache per iteration, which multiplies memory cost by the loop count and would be fatal at long context. GLM-5.4's second pass reuses the sparse KV selected in the first pass and keeps its own new KV only inside a local sliding window. An extra loop therefore costs one window of cache rather than a full context cache. Z.ai says this keeps the deployment cost increase over GLM-5.3 "well under control" at 1M context, though it published no figure.
+
+**Sparse attention index reuse.** The second pass reuses the attention indices computed by the first pass's indexer, adding zero indexing overhead, and Z.ai reports results nearly identical to recomputing them each pass.
+
+The throughput numbers are the payoff: up to 200 tokens per second off-peak and 70 to 80 tokens per second under peak load. Z.ai credits kernel fusion for cutting the intermediate memory traffic that looping otherwise amplifies. Those are vendor measurements without independent confirmation, but they are the right measurements to publish, because a two-pass model that served at half the speed would have no product case at all.
+
+## The evidence: a clean 30B ablation, and a missing flagship table
+
+Z.ai's strongest published evidence is not about GLM-5.4 itself. It is a controlled iso-parameter comparison on a 30B model with the same architecture as the 750B base, where the looped and unlooped versions have identical parameter counts and the looped one used about 10% more total training compute. Both were evaluated after 200K long-context supervised fine-tuning with thinking mode on.
+
+| Benchmark (30B ablation) | Baseline | With loop | Gain | Output length change |
+|---|---|---|---|---|
+| AIME25 | 19.17 | 30.42 | +11.3 | -635 tokens (-2%) |
+| GPQA-Diamond | 47.58 | 56.26 | +8.7 | -2,473 tokens (-11.7%) |
+| AA-LCR | 40.33 | 47.67 | +7.3 | -539 tokens (-9.7%) |
+| MMLU-Pro | 71.65 | 75.05 | +3.4 | -863 tokens (-14.9%) |
+| IFBench | 50.20 | 53.47 | +3.3 | -763 tokens (-13.0%) |
+
+Two patterns stand out. The gains concentrate in math, scientific reasoning and long context, which is the task class Z.ai says looping targets. And output length falls on most benchmarks, by 10% to 14%, mostly from shorter chains of thought. That is the interesting result: part of the reasoning moved out of explicit tokens and into the implicit depth of the loop. AIME25 is the exception, where output length barely moved.
+
+The limitation is equally clear. Z.ai published no benchmark table for the 750B flagship, and a team member said scores would come later. The 2T to 3T parity claim has no public scorecard behind it, only an ablation on a model roughly 25 times smaller. Treat it as a well-constructed hypothesis, not a result.
+
+## The independent run: first among open models, slowest in the room
+
+The first outside data came from AICodeKing's KingBench 4 suite, and it is more useful than a vendor table because it shows cost as well as score. GLM-5.4 placed 7th of 19 models with 33.2 out of 60, first among open models, behind Claude Fable 5.2 at 42.0 and Gemini 4 Neon at 37.9. [VentureBeat covered the placement](https://venturebeat.com/technology/z-ais-glm-5-4-aims-to-match-models-up-to-four-times-its-size-by-running-28-layers-twice) alongside the reviewer's own conclusion: keep it as a reviewer for complex architecture and security bugs, not as the model that does everything.
+
+The time numbers explain why. At maximum reasoning effort, the suite took 431 minutes against 109 minutes for Gemini 4 Neon. But per-step speed was nearly identical: 22.9 seconds per step for GLM-5.4 against 26.7 for Neon. The gap was entirely step count, 1,128 against 244, and reasoning volume, roughly 1.04 million tokens against about 70,000. The model was not thinking slowly. It was thinking far more often, in many smaller increments, with under 1% of steps showing near-zero reasoning where the reviewer measured 14% to 39% for GPT models.
+
+The rest of the harness data points the same way. Tool-call failure rate was 1.56%, 11th of 17 models, but GLM-5.4 recovered 66% of failed calls on retry, more than any Claude or Codex model in that test. It fails more often and gives up less. Cache hit rate ran 96% to 99%, and median time to first token was 4.1 seconds, so the latency is not in the plumbing. It is in the deliberation.
+
+## Why "marathon thinking" is the architecture's bill
+
+Z.ai flags the failure mode itself: the model "tends to get caught in overly long marathon thinking loops," while arguing that the prolonged reflection and self-correction consistently improve accuracy beyond its parameter count. Both halves of that sentence are supported by the available evidence. The 30B ablation shows accuracy gains. The KingBench run shows the bill.
+
+There is a tension worth naming. In the ablation, looping made the model spend fewer visible tokens, because reasoning shifted into implicit depth. In real agentic work at 750B, the marathon loops show up anyway, and the total token count explodes. Implicit depth does not remove the compute; it relocates it, and at the frontier of hard tasks the model appears to keep spending on both.
+
+The practical consequence is that effort settings stop being a detail. The reviewer found that High and Max settings hit a 180-second timeout on a security test because the model was still thinking, while Medium finished inside 95 seconds, and recommended High as the balance point. Z.ai's documentation says an unset effort level runs at maximum. For anyone wiring this into a pipeline, that default is the difference between a working queue and a stalled one.
+
+## What the loop means for the model race
+
+The strategic read is not that Z.ai has matched a 2T model. It has not demonstrated that. The read is that a credible lab found a way to buy reasoning depth for about 10% more training compute on weights it already had, and shipped it inside weeks of its previous release. That is a different scaling lever from the one the industry has been pulling, and it is cheap enough to iterate on.
+
+Three things will decide whether it holds up. The first is the flagship benchmark table, which Z.ai has promised and not delivered. The second is open weights: until a Hugging Face repository exists, GLM-5.4 is an open model by reputation rather than by license, and DeepSeek-V4.1-Flash and Kimi K3.1 Pro are open in ways this is not. The third is serving economics at scale, because a model that spends 15 times the reasoning tokens of a competitor has to be meaningfully better on the tasks you route to it, or the per-token bill eats the subscription savings.
+
+Z.ai says its next model will be significantly larger and will carry the loop architecture forward, and that it is exploring adaptive compute so harder tokens get more iterations. That last idea is the one to watch. Fixed two-pass looping applies the same depth to "hello" and to a race condition in a payment ledger. If adaptive looping works, the marathon stops being mandatory and the architecture stops being a specialist tool. Until then, GLM-5.4 is best understood as the first production argument for depth over width, with a latency bill that is honest, documented, and large.
+
+
 ## The Cloud One Breach: How One Control Plane Became the Air Force's Biggest Cloud Risk
 Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-11-28.html
 # The Cloud One Breach: How One Control Plane Became the Air Force's Biggest Cloud Risk
