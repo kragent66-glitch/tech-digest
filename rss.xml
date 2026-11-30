@@ -210,6 +210,13 @@
 <description>Today&#x27;s tech landscape is defined by three converging forces: AI infrastructure consolidation (Stripe buying OpenRouter for $7B+), the growing vulnerability surface of AI...</description>
 </item>
 <item>
+<title>Claude Sonnet 4.5 Retirement December 1 2026 OpenAI API Deprecation Breaks Apps Without Migration</title>
+<link>https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-11-30.html</link>
+<guid>https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-11-30.html</guid>
+<pubDate>2026-11-30 07:00:00 +0530</pubDate>
+<description>Claude Sonnet 4.5 will retire on November 30 2026, causing failed API calls for any software still using the deprecated model. Anthropic&#x27;s recommended replacement is Clau...</description>
+</item>
+<item>
 <title>GLM-5.4 and the Loop Transformer: How Z.ai Buys Reasoning Depth Without More Parameters</title>
 <link>https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-11-29.html</link>
 <guid>https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-11-29.html</guid>
