@@ -1,5 +1,105 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-11-30: Google's Antigravity CLI 1.5.17 Burns 4x Gemini Quota Per Token on Custom Agents
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-11-30.html
+# Daily Tech Digest, 2026-11-30: Google's Antigravity CLI 1.5.17 Burns 4x Gemini Quota Per Token on Custom Agents
+
+Today's edition carries 21 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: Google's Antigravity CLI 1.5.17 Burns 4x Gemini Quota Per Token on Custom Agents. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+
+### Google's Antigravity CLI 1.5.17 Burns 4x Gemini Quota Per Token on Custom Agents
+Starting in Antigravity CLI 1.5.17, running `agy acp --agent <custom-agent>` consumes exactly 4.00x the Gemini weekly and five-hour quota per token compared with 1.5.16, on the same agent, model, and prompt. The default agent, plain `agy acp`, is unaffected. User mascarenhas filed issue #1890 on November 26 with a minimal stdio ACP reproduction: initialize, authenticate, session/new, set the model to Gemini 4 Neon (XHigh), then send one prompt. Nothing in the 1.5.17 release notes mentions a multiplier for custom agents, which is why the thread drew 299 comments on Hacker News.
+[Issue](https://github.com/google-antigravity/antigravity-cli/issues/1890) | [Discussion](https://news.ycombinator.com/item?id=50686688)
+
+### Anthropic's Cryptanalysis Claim Leaks Out of a Closed-Door MIT Workshop
+A widely shared post by Andrew Curran claims Anthropic has made a major breakthrough in theoretical cryptanalysis, tied to a talk said to have been given on November 17 at the invitation-only Lattice Frontier Workshop at MIT CSAIL. A linked post from Vinod_MIT argues researchers should use Claude to stress-test cryptographic assumptions. Hacker News commenters were skeptical: no paper, no proof, and a Twitter thread as the only primary source. The venue's name points at lattice cryptography, the family behind most post-quantum schemes, and disclosure may be constrained by national-security review.
+[Post](https://twitter.com/AndrewCurran_/status/2127127873802911864) | [Discussion](https://news.ycombinator.com/item?id=50691466)
+
+### Authors Allege Nvidia Seeded Pirated Books and Shared 250M Pages With Adobe
+A second amended complaint in the authors' class action against Nvidia alleges the company did not disable BitTorrent uploading when pulling books from Anna's Archive and LibGen using aria2c and put.io. Judge Jon Tigar granted leave to amend on Monday; the filing landed a day later. Authors including Abdi Nazemian and Susan Orlean point to a "PDF Extraction Project" covering 250 million pages that Nvidia allegedly shared with Adobe so it could "get tokens out of PDFs" for NeMo, with Adobe committing to use Nvidia models. Nvidia's response is due in December.
+[TorrentFreak](https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/) | [Discussion](https://news.ycombinator.com/item?id=50689389)
+
+### Four DOJ Cases Trace $974M in Restricted Nvidia Chips to China
+Prosecutors have charged eleven people across four cases filed between November 2025 and October 2026, naming roughly $974 million in diverted Nvidia hardware. The playbook repeats: a shell company buys chips, forged paperwork names a buyer that never takes delivery, and a Southeast Asian broker reroutes the boxes to China. Tampa's Janford Realtor moved 400 A100s through Malaysia and Thailand and collected $3.89 million in Chinese wires; agents stopped a follow-on 50 H200s. Supermicro's case is the largest, with $510 million of B200 and H200 servers forwarded onward. The newest case, against Earthmade, was unsealed October 1.
+[Ailately](https://ailately.com/articles/chip-smuggling-route-to-china) | [Discussion](https://news.ycombinator.com/item?id=50690625)
+
+### llama.cpp Gets a Public Benchmark Dashboard for AMD Ryzen and Radeon
+ggml-org and Hugging Face shipped a llama.cpp benchmark dashboard covering AMD hardware: Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201). It reports PP512 prompt-processing and TG128 generation throughput in tokens per second, with tabs for quantization comparisons, build history, and context scaling. Benchmarks run weekly on public GitHub Actions workflows using llama-bench, Flash Attention on and off, ten repetitions per configuration. The model set spans Inkling 2 Mini, Qwen, Gemma, gpt-oss, and LFM, across Q4_K_M, Q8_0, BF16, and F16. Raw results sit in a public Hugging Face bucket, so anyone can re-chart them.
+[HF Blog](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## Hidden Gems
+
+### sirmalloc/ccstatusline - A Powerline Statusline for Claude Code
+ccstatusline is a highly customizable status line for the Claude Code CLI, with powerline separators, themes, and per-segment configuration. It targets developers who live in a terminal and want model, git, token, and session state visible without leaving the prompt. The project has 13,715 stars over 15.7 months, a velocity of about 872 stars per month, and was last pushed seven days ago. It is one of the older repos in this batch, which makes the sustained growth more interesting than a launch spike. Topics: ai-tools, claude-code, cli, developer-tools, git.
+[GitHub](https://github.com/sirmalloc/ccstatusline)
+
+### rorkai/App-Store-Connect-CLI - Scriptable App Store Automation
+This is a fast CLI over Apple's App Store Connect API, aimed at automating TestFlight, builds, submissions, signing, analytics, screenshots, and subscriptions. It fits CI pipelines where teams want reproducible releases without clicking through App Store Connect. At 8,566 stars and 10.3 months old, it is adding roughly 830 stars per month and was pushed today, so maintenance is active. Apple's API is broad and awkward; a typed, scriptable wrapper is the kind of glue that saves release engineers real time. Topics include app-store-connect, apple, automation, cicd, cli.
+[GitHub](https://github.com/rorkai/App-Store-Connect-CLI)
+
+### GLips/Figma-Context-MCP - Figma Layout for Coding Agents
+Figma-Context-MCP is an MCP server that feeds Figma layout information to AI coding agents such as Cursor, so generated UI matches the design instead of guessing at spacing and structure. It is TypeScript, and the positioning is narrow on purpose: one bridge, one job. With 16,343 stars across 21.5 months, velocity sits near 760 stars per month, and the last push was 15 days ago. It remains one of the most-starred design-to-code MCP servers, which says a lot about how much of frontend work is now design handoff. Topics: ai, cursor, figma, mcp, typescript.
+[GitHub](https://github.com/GLips/Figma-Context-MCP)
+
+### CursorTouch/Windows-MCP - Computer Use for Windows
+Windows-MCP is an MCP server that gives agents computer-use control on Windows: desktop actions, windows, and tools exposed over the protocol so an LLM can operate a Windows machine. It is aimed at automation and agent builders who need a real desktop rather than a headless browser. The repo has 12,311 stars at 18.6 months old, roughly 662 stars per month, and was pushed today, so it is under active development. Windows automation has historically been a graveyard of fragile UI scripting; a protocol-shaped wrapper is a cleaner bet. Topics: ai, desktop, mcp, tools, windows.
+[GitHub](https://github.com/CursorTouch/Windows-MCP)
+
+### fallow-rs/fallow - Codebase Intelligence for TypeScript From One Graph
+Fallow analyses TypeScript and JavaScript codebases from a single graph, surfacing health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code. It ships as a CLI, GitHub Action, LSP, MCP server, and VS Code extension, an unusually wide surface for a young Rust project. At 5,431 stars and 8.5 months old, it is growing about 641 stars per month and was pushed today. MIT licensed. For teams whose agents keep adding code, a graph-level health check is a useful counterweight to line-level linting. Topics: architecture, circular-dependencies, cli, code-duplication, code-health.
+[GitHub](https://github.com/fallow-rs/fallow)
+
+### Dicklesworthstone/destructive_command_guard - A Rust Hook That Stops Agents Running rm -rf
+This is a fast Rust safety hook that intercepts destructive shell, git, and filesystem commands before an AI coding agent executes them. It covers 50-plus security packs spanning databases, Kubernetes, Docker, cloud, and Terraform, plus heredoc and inline-script scanning, a CI scan mode, and an explain mode. It works with Claude Code, Codex, Gemini, Copilot, and Cursor. Traction: 6,381 stars in 10.7 months, about 594 stars per month, pushed today. The pitch is blunt and correct: agents are confident, and a pre-execution guard is cheaper than a restore. Topics: ai-agents, cli, developer-tools, git, rust.
+[GitHub](https://github.com/Dicklesworthstone/destructive_command_guard)
+
+## Under-the-Radar Finds
+
+### fuxicodex/Fuxi - A Self-Contained Terminal Coding Agent With Cost-Aware Routing
+Fuxi is an AI coding agent that lives in the terminal: edit code, run commands, and drive tools, with cost-aware routing across LLM providers. It is 3.9 months old, has 3,160 stars, and is adding about 815 stars per month with a push six days ago, which is fast for a category this crowded. The differentiator in the description is provider routing with cost in the loop, not just model choice. It targets developers who want one agent binary and control over spend. Topics: agent, ai, ai-agent, ai-coding, autonomous-agent.
+[GitHub](https://github.com/fuxicodex/Fuxi)
+
+### code-yeongyu/lazycodex - Project Memory and Verified Completion Inside Codex
+lazycodex bills itself as an agent harness for complex codebases, adding project memory, planning, execution, and verified completion inside Codex. That is a specific bet: instead of shipping a new agent, wrap the one developers already use and fix the parts that fail on large repos. It has 3,963 stars at 6.2 months, roughly 638 stars per month, last pushed two days ago. The "verified completion" claim is the interesting one, since most agent failures are silent partial work rather than obviously bad code. Topics: ai, ai-agents, claude, claude-code, cli.
+[GitHub](https://github.com/code-yeongyu/lazycodex)
+
+### crafter-station/petdex - A Public Gallery of Animated Pets for Coding Agents
+Petdex is a public gallery of animated pets for Codex, Claude Code, DeepSeek Harness, Hermes, OpenCode, Gemini CLI, and more. It is pure developer-culture infrastructure: pick a companion, drop it into your agent's terminal UI, and get something moving while the model thinks. The traction is real for a joke-adjacent project: 4,386 stars at seven months, about 630 stars per month, pushed three days ago. Topics include claude-code, clerk, cli, codex, developer-tools. It is the kind of small, sharable artifact that spreads through screenshots.
+[GitHub](https://github.com/crafter-station/petdex)
+
+### compozy/compozy - A Control Plane for Every Agent Session You Have Running
+Compozy describes itself as an operating system for AI agents: an autonomous control plane to see and steer every Claude Code, Codex, and Cursor session. Always-on agents check in on their own, and you step in only when one needs you. It is built around ACP, the agent-client protocol, plus agent orchestration. At 2,923 stars and 8.1 months, it is adding about 360 stars per month and was pushed yesterday. The problem it names is real: once you run several agents, visibility and handoff become harder than prompting. Topics: acp, agent-client-protocol, agent-orchestration, ai-agents, automation.
+[GitHub](https://github.com/compozy/compozy)
+
+## Fun Tech
+
+### The Math Behind Counter-Strike Surfing, Rendered Live in the Browser
+Andrew Healey took apart surf physics: Quake's 1996 movement primitives, 66 or 100 ticks per second, a 72-unit-tall player, 250 units per second with a knife, and an air wish speed capped at 30 u/s. Because there is no air friction, sweeping your wish direction while strafing keeps adding sideways velocity, which is why surfers accelerate past normal limits. He also built a bot and live-rendered every map from real Source BSP and Quake PAK files, with 64-pixel WebP textures, so the page loads fast without megabytes of video. The surf_utopia world record is 53.6 seconds, set by saze in October 2025.
+[Article](https://healeycodes.com/the-math-behind-counter-strike-surfing) | [Discussion](https://news.ycombinator.com/item?id=50665337)
+
+### Windows Now Pleads "Please Release the Power Button" - And Users Hold for Hours
+Marcin Wichary traces the power button from IBM mainframe red toggles to soft power-by-wire, where the button only sends a signal and the OS performs an orderly shutdown. The four-second hold became a firmware failsafe, later about ten seconds. Then came a new Windows string: "Please release the power button. We just need a few more seconds to shut down." If the OS knows it will miss the deadline, it begs. One support post has that message sitting on screen for almost two hours, at 0% complete. His advice: do not listen to your computer, keep holding.
+[Unsung](https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/) | [Discussion](https://news.ycombinator.com/item?id=50680841)
+
+### Get a Cable Modem, Go to Jail: A 1999 Comcast Story
+Judy Sammel ordered Comcast@home without cable TV, which was legal and listed in the service FAQ. Installers never fitted the video trap, told her to enjoy the free cable as an incentive, and never returned. When the service broke, a technician found the line disconnected at the street pedestal and again skipped the trap. In November 1998 a District Court of Maryland summons arrived: State of Maryland v. Judith Lynne Sammel, criminal cable fraud. The charge was expunged in April 1999, and Slashdot found the story days later. It remains a clean lesson in how a vendor's paperwork error becomes your criminal record.
+[MIT Telecom Archive](http://telecom.csail.mit.edu/judy-sammel.html) | [Discussion](https://news.ycombinator.com/item?id=50686078)
+
+### A 50x50 Cursor Grid Reveals How Design Tools Really Behave
+tldraw's Steve Ruiz rebuilt his selection-box hit areas and wanted ground truth, so he had Claude Code write a Hammerspoon script that walks the mouse across a 50x50 grid, records the cursor at each point, then renders a PNG. The survey covers Figma, Sketch, Paper, Framer, Excalidraw, Pencil, Mural, Canva, Miro, Spline, and Rive. Figma wraps rotation in an arc; Framer's right edge overlaps its top edge; Miro's corner area is smaller than its edges and those edges overlap. Rive's rotation arc looks off by a factor of ten. Useful, petty, and exactly the detail users feel but never see.
+[tldraw](https://tldraw.dev/blog/a-review-of-design-tool-hover-areas) | [Discussion](https://news.ycombinator.com/item?id=50678242)
+
+### Claude Spotted the Bug That Led to a Dwarf Planet Candidate
+Joshua Wolk and collaborators found a candidate dwarf planet in Rubin Observatory 2025 data, roughly the 50th largest known solar-system object and 27th among minor planets. For a week the object appeared in no older survey, which looked wrong. Then Fable 5.2, a Claude model released mid-analysis, found a bug in the orbit code. With it fixed, they tested 50 billion orbits against public archives; one fit. It appears in 13 images from 2013 to 2019, giving a 12-year track and a 0.08-arcsecond fit. It is about 590 km wide, orbits in 410 years between 32 and 79 au, and is filed with the Minor Planet Center.
+[Article](https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate) | [Discussion](https://news.ycombinator.com/item?id=50693649)
+
+## Stock Watch
+
+### Session read
+SBIN.NS 1138.55 (+1.30%), NTPCGREEN.NS 82.35 (+0.15%), UNIONBANK.NS 215.98 (+2.31%), JIOFIN.NS 223.58 (+0.44%), GROWWGOLD.NS 12.24 (-0.57%), TATAGOLD.NS 12.18 (-0.33%), HDFCNIFBAN.NS 65.75 (+1.31%), ICICIB22.NS 118.38 (+0.71%). PSU banks led: Union Bank +2.31% and SBI +1.30%, with the HDFC Bank ETF up 1.31% and ICICI Bank ETF 0.71%. Both gold ETFs slipped. A financials-led, mildly risk-on session.
+
+
 ## Daily Tech Digest, 2026-11-29: Audible Kills Website Downloads for Purchased Audiobooks in the US
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-11-29.html
 # Daily Tech Digest, 2026-11-29: Audible Kills Website Downloads for Purchased Audiobooks in the US
