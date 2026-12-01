@@ -1,5 +1,105 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-12-01: Anthropic's Lattice Attack Is Asymptotic, Not a Break - CIRG Says Keep Migrating
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-01.html
+# Daily Tech Digest, 2026-12-01: Anthropic's Lattice Attack Is Asymptotic, Not a Break - CIRG Says Keep Migrating
+
+Today's edition carries 21 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: Anthropic's Lattice Attack Is Asymptotic, Not a Break - CIRG Says Keep Migrating. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+
+### Anthropic's Lattice Attack Is Asymptotic, Not a Break - CIRG Says Keep Migrating
+Anthropic shared a set of lattice results with cryptographers on November 16, and the Cryptography Research Group's assessment is cautiously reassuring. The headline claim is a quantum, quasi-polynomial-time algorithm against some module-lattice problems, including versions of Ring- and Module-LWE. But for the deployed NIST standards, ML-KEM and ML-DSA, CIRG says the attack costs vastly more than existing ones: even 2^1000 quantum operations would fall far short of breaking ML-KEM-512. No classical improvement was found, and unstructured lattices look stronger. The damage is asymptotic - security would scale more slowly than assumed. CIRG urges continuing the post-quantum migration, choosing the highest security level each system can bear, and hybrid, agile designs.
+[CIRG assessment](https://cirg.org/statements/1/?dedupe) | [Anthropic paper](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
+
+### Anthropic Delays Its Next Frontier Model Six Weeks and Bars Capability Research for 14 Days
+Dario Amodei's new essay turns Anthropic's safety posture into a legislative draft and unilateral moves. He proposes five elements for frontier AI law: risk assessments, mandatory testing and auditing, embedded evaluators with employee-like access, speed limits on recursive self-improvement, and pacing the frontier. Anthropic says it delayed pretraining of its next model by at least six weeks, from November to January, to improve weight security and alignment; it will bar capability-improvement research on any new frontier model for 14 days; it paused general releases until misuse classifiers improved; and it fixed more than 18,000 internal security issues. Amodei argues self-regulation cannot suffice because one defector endangers everyone.
+[Essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) | [Discussion](https://news.ycombinator.com/item?id=50699609)
+
+### Gemini 4 Neon Ships at $3/$15 per Million Tokens With a 1M Context Window
+Google released Gemini 4 Neon on November 18 as its cost-efficient frontier tier. At the xhigh thinking setting it scores 61 on the Artificial Analysis Intelligence Index, third overall, and ranks second on the Vals Index at 70.9%, first on Legal Research Bench and Tax Agent Bench. Coding numbers: 65.2% on Terminal-Bench 4.1, 46.2% on FrontierCode 2.0, and 39.0% on SWE-sweep inside Google Antigravity versus 12.8% on the mini harness. Pricing is $3 per million input tokens, $0.15 cached, $15 output, with a 1M-token context. Google claims 32% lower cost per task than Gemini 4 Carbon at default settings.
+[Google DeepMind](https://deepmind.google/blog/introducing-gemini-4-neon/)
+
+### DoorDash Cut LLM Search Costs 98% by Splitting Retrieval From Reasoning
+DoorDash's engineering team rebuilt search grounding as a shared gateway and cut search spend by more than 98% while holding accuracy. Decoupled Search Grounding sits between agents and a registry of providers - Serper, BrightData, Firecrawl, Exa, Tavily - behind an MCP-compatible interface, with exact and semantic caches and per-provider fallback. On 7,988 retail queries it scored 93.90% versus native search's 93.40%, at $0.110 versus $7.90 per 1,000; on 2,335 long-tail queries, 87.79% versus 87.62% at $0.146 versus $10.37. A warm cache hit 99.4% and cut latency 68%. Native search still won on FreshQA freshness.
+[DoorDash Engineering](https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/) | [Discussion](https://news.ycombinator.com/item?id=50703563)
+
+### A 103M-Parameter Model Where Gemini 4 Neon Wrote 97% of the Weights as Code
+Independent researcher Youngseong Kim built a language model in which more than 97% of the stored bytes are tables a compiler wrote - and Gemini 4 Neon designed that compiler. It converts 31.8B tokens of FineWeb-Edu statistics into 7.96 GiB of sparse n-gram, skip-gram, synonym, concept, rule and in-context tables, with no gradient step. Gradient descent trains only a 103M-parameter network on top, for 10B tokens on one GPU. Word-level perplexity on held-out FineWeb-Edu is 46.4 versus 52.1 for a parameter-matched baseline, roughly equal to 1.5x the parameters. An edit layer absorbs 10,000 WikiBigEdit facts at 12 ms each, recalling 99.9%.
+[Paper site](https://weights-as-code.pages.dev/) | [Discussion](https://news.ycombinator.com/item?id=50699217)
+
+## Hidden Gems
+
+### elizaOS/eliza - The agentic OS that has been shipping for two and a half years
+elizaOS/eliza is the grandparent of this batch: 19,938 stars accumulated over 28.7 months, a steady 694 stars a month, with a push today. The repo describes itself as an open-source agentic operating system, and its topics - agent, agentic, autonomous, chatbot - sketch the territory most of this list is still exploring. That longevity is the interesting signal. A project that keeps shipping for 28 months, rather than spiking on a launch post, suggests an actual runtime people deploy and extend. Worth reading if you want to see where the current agent-OS pattern came from.
+[GitHub](https://github.com/elizaOS/eliza)
+
+### Q00/ouroboros - An agent OS that gates its own improvement loop
+Q00/ouroboros (6,396 stars, 10.5 months old, 607 stars a month, pushed today) is an agent OS that makes the agent earn its own evolution. The pitch is explicit: interview-gated, staged evaluation, budgeted evolution. The agent proposes changes, gets evaluated in stages, and only receives more budget if it clears the bar. It ships an MCP server and claims 14 runtimes, including Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot and Kiro. For anyone wiring an agent into an existing harness, the runtime matrix is the practical part; the staged-evaluation design is the idea worth stealing.
+[GitHub](https://github.com/Q00/ouroboros)
+
+### mvanhorn/cli-printing-press - Generates a full CLI from any API, for agents first
+mvanhorn/cli-printing-press (5,067 stars, 8.3 months, 610 stars a month) is aimed squarely at agents that need command-line tools rather than SDKs. Its description promises to find an API's "secret identity", absorb features from competing tools, then generate a CLI with SQLite sync, offline search and compound insight commands. That velocity - roughly 610 stars a month since March - suggests the generate-a-CLI-for-your-agent pattern is landing. It is a young project with a loud claim; the interesting test is whether the generated surface stays coherent once an API has hundreds of endpoints.
+[GitHub](https://github.com/mvanhorn/cli-printing-press)
+
+### xberg-io/xberg - Document intelligence in every language, 100+ formats
+xberg-io/xberg has 9,637 stars over 22 months, about 438 a month, and was pushed yesterday. It bills itself as a document-intelligence engine for every language: text, tables and metadata from more than 100 formats, plus OCR, transcription and code intelligence. The topic list - Bun, C#, Elixir, FFI - points at bindings rather than a single-runtime tool, which makes it a candidate for pipelines where extraction sits between services written in different languages. At this age and velocity it looks less like a launch spike and more like infrastructure quietly accumulating users.
+[GitHub](https://github.com/xberg-io/xberg)
+
+### unhappychoice/gitlogue - Your commit history as a cinematic terminal replay
+unhappychoice/gitlogue (5,292 stars, 12.7 months, 415 stars a month, pushed yesterday) turns git log into something you would actually watch: a cinematic commit replay in the terminal, with history rendered as an animated story. It is a small, legible idea executed as a CLI, and the sustained star rate suggests people keep finding it after the demo. Useful for onboarding - replaying how a module grew beats reading a wall of commit messages - and for talks where a live repository history makes a better visual than another slide.
+[GitHub](https://github.com/unhappychoice/gitlogue)
+
+### vitali87/code-graph-rag - Monorepo RAG built on AST knowledge graphs
+vitali87/code-graph-rag (5,457 stars, 17.5 months, 312 stars a month, pushed today) applies graph structure to the monorepo problem: build a knowledge graph from the AST, then let an agent query, understand and edit a multi-language codebase through it. The pitch is narrower than generic repository chat and more useful - relationships between symbols, not just embedded chunks. It is also tagged for Claude Code, so it reads as a retrieval layer under an existing coding agent rather than a replacement. Seventeen months of steady growth at this scale is a decent signal for infrastructure code.
+[GitHub](https://github.com/vitali87/code-graph-rag)
+
+## Under-the-Radar Finds
+
+### oh-my-mermaid/oh-my-mermaid - Architecture diagrams from a codebase, via Claude Code
+oh-my-mermaid/oh-my-mermaid (3,405 stars, 8.3 months, 408 stars a month, two days since the last push) is a Claude Code skill and CLI for turning a large codebase into navigable architecture diagrams. The name is the tell: Mermaid output, generated from structure rather than hand-drawn. It targets the moment when a repository outgrows the map in your head and an agent needs a picture of module boundaries before it edits anything. Small, focused, and past 3,000 stars without a launch campaign - the kind of tool that spreads by screenshot.
+[GitHub](https://github.com/oh-my-mermaid/oh-my-mermaid)
+
+### CortexReach/memory-lancedb-pro - Hybrid retrieval memory plugin for OpenClaw
+CortexReach/memory-lancedb-pro (4,448 stars, 9.2 months, 484 stars a month, last push five days ago) is an enhanced LanceDB memory plugin for OpenClaw. The feature list is specific: hybrid retrieval combining vectors with BM25, cross-encoder reranking, multi-scope isolation, and a management CLI. That combination matters for agent memory because pure vector search misses exact identifiers, and reranking is where naive retrieval stacks leave quality on the table. Multi-scope isolation is the operational feature - separate memories per agent or workspace without running separate databases. A plugin, not a platform, which is probably why it grew quietly.
+[GitHub](https://github.com/CortexReach/memory-lancedb-pro)
+
+### github/squad - Agent teams, shipped by the platform that owns the pull request
+github/squad (3,457 stars, 9.8 months, 353 stars a month, pushed yesterday) is GitHub's own experiment in agent teamwork: "AI agent teams for any project", shipped as a CLI and tagged for Copilot. The interesting part is the framing. Most tools sell one very good agent; Squad sells coordination - multiple agents with roles working the same repository. It is early, the description is three words long, and the star velocity is modest but steady. Worth watching precisely because it comes from the platform team that owns the pull request, not from a startup guessing at workflows.
+[GitHub](https://github.com/github/squad)
+
+### NVIDIA/skills - CUDA, robotics and simulation as installable agent skills
+NVIDIA/skills (4,245 stars, 9.2 months, 463 stars a month, pushed today) packages NVIDIA's domain knowledge as agent skills and plugins for Claude Code, Codex and other coding agents. The scope is unusually physical for a skills repo: robotics, simulation, CUDA and RAG workflows, end to end. That makes it a useful test of whether the skills format travels beyond web development - a CUDA kernel or a simulation setup has hard constraints that prose cannot paper over. Nine months in, nearly 4,300 stars and daily pushes suggest NVIDIA treats this as a product surface, not a demo.
+[GitHub](https://github.com/NVIDIA/skills)
+
+## Fun Tech
+
+### An RTX 5090 Holds About as Many Transistors as the World Had Made by 1972
+A small data project plots cumulative global transistor production against flagship devices, and the result is a useful sanity check on scale. Nvidia's RTX 5090 carries 92.2 billion logic transistors; counting its memory, 375.4 billion, which the model places around mid-1972 on the cumulative curve. Apple's M3 Ultra lands near 1973.3, and El Capitan's 6.5 quadrillion logic transistors near 1991.7. The author is refreshingly honest about the error bars: only five published global milestones, log-linear interpolation between them, and roughly an order of magnitude of uncertainty after 2018.
+[Transistor history](https://piyh.github.io/transistor-history-vs-flagship-devices/)
+
+### A Two-Megabyte Reclaim Window Was Throttling nginx to a Crawl
+CDN77's Daniel Sedlak chased a download slowdown that appeared only on nginx cache misses, healed itself, and survived reboots. The clue was rcv_ssthresh pinned at four times the advertised MSS, a value written under memory pressure - while SNMP counters reported none. The real trigger was the cgroup memory controller: vmpressure() measures reclaim efficiency over a two-megabyte window, and freeing under 40% of scanned pages flags every socket in that cgroup for a second. The fix was moving nginx to the root cgroup. Upstream added a sock_throttled counter to memory.events in Linux 6.19.
+[CDN77 engineering](https://www.cdn77.com/blog/debugging-nginx-linux-contribution)
+
+### Best Buy Puts 4K Discs Back on Shelves, Starting With Nolan's The Odyssey
+Best Buy, which quit DVD and Blu-ray sales in 2023, is putting 4K UHD discs back in most stores. CEO Jason Bonfig told an earnings call that "growing collector interest" drove the reversal, and the trigger was Christopher Nolan's The Odyssey: small front-of-store displays first, then a wider online selection for the holidays. The company is treating premium 4K as collectible, not reviving standard DVDs. The economics explain the caution - physical media fell from roughly $16 billion in 2005 to under $1 billion in 2024 - but collectors pay premiums for exactly the titles streaming handles badly.
+[Media Play News via Media4k](https://media4k.pages.dev/best-buy-will-officially-sell-physical-media-in-stores-again/)
+
+### Behringer Closes the German Site Where It Started, After 37 Years
+Behringer is closing the Willich development centre near Düsseldorf, the site where Uli Behringer founded the company on 25 January 1989. Employees told Amazona.de that the decision was announced in late November 2026, that staff received termination notice effective at the earliest possible date, and that much of the workforce is on irrevocable leave. The Wing mixing console team is among those affected. Staff say Uli Behringer cited personal rather than business reasons, and they are now trying to form a works council - a body the site did not previously have.
+[Synth Anatomy](https://synthanatomy.com/2026/11/behringer-shuts-down-its-german-development-center-after-37-years.html)
+
+### Roc Ships 0.1.0 Eight Years After the Project Began
+Roc, Richard Feldman's single-paradigm functional language, shipped version 0.1.0 after eight years of work. It compiles to machine code and WebAssembly, and its "platforms" concept lets a host supply effects while application code stays pure. Effectful functions are typed without async colouring; Feldman notes on Hacker News that they can be silently non-blocking, much as Go's scheduler hides blocking. Error handling propagates a union of error types, so callers handle what they can and pass the rest upward. The Roc Foundation is a US 501(c)(3) trying to raise $4,000 a month.
+[Release post](https://rtfeldman.com/roc-0.1.0) | [Discussion](https://news.ycombinator.com/item?id=50698834)
+
+## Stock Watch
+
+### Session read
+SBIN.NS 1,140.30 (−2.08%) was the outlier; NTPCGREEN 82.40 (+0.39%), UNIONBANK 214.60 (+0.35%), JIOFIN 225.22 (+0.30%), HDFCNIFBAN 66.12 (+0.26%) and ICICIB22 119.40 (+0.43%) drifted up. Gold ETFs slipped: GROWWGOLD 12.02 (−0.99%), TATAGOLD 11.97 (−0.91%). One heavyweight dragged the session.
+
+
 ## Daily Tech Digest, 2026-11-30: Google's Antigravity CLI 1.5.17 Burns 4x Gemini Quota Per Token on Custom Agents
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-11-30.html
 # Daily Tech Digest, 2026-11-30: Google's Antigravity CLI 1.5.17 Burns 4x Gemini Quota Per Token on Custom Agents
