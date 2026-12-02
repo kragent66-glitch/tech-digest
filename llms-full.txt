@@ -1,5 +1,96 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-12-02: Amazon Ergo: open-weights frontier model leads U.S. open models on coding benchmarks
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-02.html
+# Daily Tech Digest, 2026-12-02: Amazon Ergo: open-weights frontier model leads U.S. open models on coding benchmarks
+
+Today's edition carries 20 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: Amazon Ergo: open-weights frontier model leads U.S. open models on coding benchmarks. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+### Amazon Ergo: open-weights frontier model leads U.S. open models on coding benchmarks
+Amazon's Frontier Model Research team released Ergo on December 1, an agentic reasoning model for software engineering and agentic workflows, shipped with full open weights. It posts DeepSWE 74.2 (second overall, first among U.S. open-weights), AutomationBench-AA 70.0, and Terminal-Bench 4.0 at 46.2 - top U.S. open-weights on all three. On Amazon's held-out FMR-Bench it scores 65.4, beating GPT-5.5 (55.3) and Opus 4.8 (40.8). It averages 14.3 minutes and $1.41 per task: 50 percent faster and 10 percent cheaper than Kimi K3.1 Pro. Open weights put it on a customer's own hardware, a direct challenge to closed labs.
+[Amazon →](https://www.aboutamazon.com/amazon-ergo) | [Hacker News →](https://news.ycombinator.com/item?id=50718402)
+
+### Claude's 5-minute prompt cache can cost 34x more per break than GPT's 30-minute cache
+Requesty analyzed 30 days of coding-agent traffic (October 24 to November 22, 2026) across Claude Code, OpenCode, Codex, Pi and Kilo. Rebuilding prompt caches after breaks over five minutes consumed 23.1% of the Claude bill versus 9.3% on GPT. On pauses of five to 30 minutes, Claude lost 15.2% of the bill against GPT's 0.8%. One eight-minute break on a 210,000-token Opus 5.5 session turns a $0.04 cache read into a $1.05 cache write. The split is the default TTL: five minutes on Claude models, 30 on GPT-6.1 Sol.
+[Requesty →](https://www.requesty.ai/blog/claude-5-minute-prompt-cache) | [Hacker News →](https://news.ycombinator.com/item?id=50717029)
+
+### Google DeepMind's CellGemma predicts cell responses to speed cancer research
+Google DeepMind released CellGemma, a model that predicts transcriptional responses to diverse perturbations, letting researchers run virtual screens of drug combinations and treatment-resistance hypotheses before touching a lab bench. It ships under Apache 2.0, with weights on Hugging Face, a Colab notebook and a Google AI Studio app. DeepMind frames the goal as prioritizing the most promising oncology targets, and pitches it at both academic labs and pharmaceutical computational biologists. The release is paired with a preprint, "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma." Running screens locally is the point: it keeps sensitive data off hosted APIs.
+[Google →](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) | [Hacker News →](https://news.ycombinator.com/item?id=50717614)
+
+### Ai2's DR Tulu 2 is a 4B open research agent that beats 120B models
+Allen Institute for AI released DR Tulu 2, a 4B-parameter open deep-research agent trained on Qwen3.5-4B. It sets a new state of the art among open research agents on nine of ten benchmarks, beating Tongyi DeepResearch with a page summarizer by 9.7 points on average, and outperforming an agent built on Nemotron 3 Super 120B-A12B by more than eight points. Its DR-Anything framework builds local simulated search environments: training search cost fell from $4,548 on the live web to $17.52 in simulation. It trains with a 128K-token context window and up to 150 tool calls per attempt.
+[Hugging Face →](https://huggingface.co/blog/allenai/dr-tulu2)
+
+### IBM's Granite Docling V2 turns any page into a structured document in one pass
+IBM's Docling team released Granite Docling V2, two compact open vision-language models that convert a full page into structured output in a single step, keeping tables, formulas, code, pictures and reading order intact. The 2B model is the most accurate across ten document-conversion benchmarks; the 500M model runs at 18.49 pages per second on one GPU, examining more closely only the dense pages. Both output DocLang, an open format from a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal, and convert cleanly to Markdown, HTML or JSON for RAG pipelines.
+[Hugging Face →](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models)
+
+## Hidden Gems
+### chaitin/PandaWiki - AI-driven knowledge base, 571 stars a month
+PandaWiki is an open-source knowledge-base system built around large language models for product docs, technical docs, FAQs and blogs. It layers AI writing, AI Q&A and AI search on top of the wiki, so an existing documentation set becomes queryable in natural language. The project has 10,620 stars at 18.6 months, a velocity near 571 stars a month, and a push nine days ago. It suits teams that want a self-hosted docs platform with LLM assistance without stitching together a search stack and a chatbot separately.
+[GitHub](https://github.com/chaitin/PandaWiki)
+
+### mobile-next/mobile-mcp - let agents drive iOS and Android, 548 stars a month
+Mobile MCP is an MCP server that lets AI agents drive iOS and Android apps on simulators, emulators and real devices. It positions itself as an Appium alternative and works with Claude Code, Codex, Cursor or any MCP client, which makes it useful for teams wiring mobile UI testing and task automation into an existing agent workflow. The repo has 11,046 stars at 20.2 months, roughly 548 stars a month, and a push yesterday. The value is standardization: an agent that already speaks MCP can reach a phone without a bespoke integration.
+[GitHub](https://github.com/mobile-next/mobile-mcp)
+
+### iflytek/astron-rpa - agent-ready RPA suite, 365 stars a month
+Astron RPA is an agent-ready robotic-process-automation suite from iFlytek, shipping out-of-the-box automation tools aimed at both individuals and enterprises. It is built around agents rather than recorded macros, and its topics emphasize automation and data privacy, which matters for teams that cannot send workflow data to a hosted service. The project has 5,248 stars at 14.4 months, about 365 stars a month, with a push five days ago. It is a practical option for organizations that want RPA with an agent layer but still need on-premises control.
+[GitHub](https://github.com/iflytek/astron-rpa)
+
+### rcourtman/Pulse - real-time homelab monitoring, 337 stars a month
+Pulse is a self-hosted, real-time monitoring dashboard for Proxmox VE, PBS, Docker, Kubernetes, TrueNAS and vSphere, with alerts for failed backups, full disks, unhealthy containers and offline nodes. It targets homelab and small-infrastructure operators who want one pane instead of six vendor consoles. The repo has 7,269 stars at 21.6 months, a velocity near 337 stars a month, and a push today. The backup-failure alerting is the practical hook: silent backup rot is the failure mode most homelab dashboards miss.
+[GitHub](https://github.com/rcourtman/Pulse)
+
+### CodeWithCJ/SparkyFitness - family fitness tracker, 398 stars a month
+SparkyFitness is a family-oriented fitness and health tracker that logs food, exercise, water and health metrics together, with AI assistance layered on. It is aimed at households rather than solo athletes, so multiple people can track and compare in one place. The project has 6,915 stars at 17.4 months, a velocity near 398 stars a month, and a push today. The AI angle is coaching and logging help rather than a novel model, and it is a reasonable self-hosted alternative for families who want shared health tracking without a per-seat subscription.
+[GitHub](https://github.com/CodeWithCJ/SparkyFitness)
+
+### dataease/SQLBot - chat-driven text-to-SQL, 373 stars a month
+SQLBot is a conversational analytics system that turns natural-language questions into SQL using large language models and retrieval-augmented generation. It targets teams that want to query databases in plain language without building a text-to-SQL pipeline themselves. The repo has 7,239 stars at 19.4 months, a velocity near 373 stars a month, and a push today. Its topics name DeepSeek, nl2sql and chatbi, and the project is aimed squarely at the "chat with your data" use case that most BI stacks still handle with dashboards and filters.
+[GitHub](https://github.com/dataease/SQLBot)
+
+## Under-the-Radar Finds
+### opensetlabs/openset-llm - fast LLM inference on plain CPUs, 4,957 stars a month
+openset-llm runs local LLM inference on ordinary CPUs, with no GPU and 8 GB of RAM, and exposes an OpenAI-compatible server. That combination targets edge and air-gapped deployments where accelerators are unavailable or too costly. The repo is only 0.6 months old yet already has 3,094 stars, a velocity near 4,957 stars a month, and a push two days ago - one of the fastest ramps in this list. Its topics name AVX-512, gguf and CPU inference, which is the bet: squeeze usable throughput from vector instructions, not silicon.
+[GitHub](https://github.com/opensetlabs/openset-llm)
+
+### AltanS/collie - run coding agents from your phone, 336 stars a month
+Collie is a self-hosted Progressive Web App that shows Claude Code, Codex, OpenCode or pi on a phone, letting you read the chat or screen and reply by text or voice, with push alerts. There is no account and no app store. Herdr is fully supported; Rex, tmux and zellij remain experimental. The repo has 1,734 stars at 5.2 months, about 336 stars a month, and a push yesterday. It is for developers who want to babysit long agent runs away from the desk without routing their session through someone else's cloud.
+[GitHub](https://github.com/AltanS/collie)
+
+### yaojingang/GEOFlow - generative-engine-optimization pipeline, 554 stars a month
+GEOFlow is an open-source generative-engine-optimization platform for content engineering and multi-site distribution, bundling AI quality inspection, an illustrated admin UI, hosted sites, browser-assisted publishing and signed updates. It targets publishers who need to push content across many destinations while keeping a quality gate. The repo has 4,239 stars at 7.7 months, a velocity near 554 stars a month, and a push today. The browser-assisted publishing step is notable: it keeps a human in the loop on platforms that block pure API automation, rather than pretending the problem does not exist.
+[GitHub](https://github.com/yaojingang/GEOFlow)
+
+### xiufengsun/TokenTracker - local token and cost tracking for 31 coding tools, 293 stars a month
+TokenTracker is a local-first token-usage and cost tracker covering 31 coding tools, including Claude Code, Codex, Cursor, Gemini and DeepSeek Harness, with native apps. It explicitly never reads prompts, so teams can watch spend without shipping conversation data anywhere. The repo has 2,323 stars at 7.9 months, roughly 293 stars a month, and a push yesterday. For organizations trying to budget AI coding assistants per developer, it turns an opaque bill into per-tool numbers while sidestepping the privacy objection that usually kills such monitoring.
+[GitHub](https://github.com/xiufengsun/TokenTracker)
+
+## Fun Tech
+### Advent of Code 2026 opens its first puzzle
+Advent of Code 2026 is live, with day one unlocked and the usual two-part puzzles rolling out daily through December. The annual event, sponsored this year by Citadel Securities, draws tens of thousands of programmers who solve algorithm puzzles in any language and compare leaderboard times. It has become a December ritual for teams using it to practice a new language or sharpen problem-solving. The format is unchanged: a story, a large input file, and a timed race for the global leaderboard, plus private leaderboards for workplaces and friend groups.
+[Advent of Code →](https://adventofcode.com/) | [Hacker News →](https://news.ycombinator.com/item?id=50698717)
+
+### Micromorts: roll a die to see your odds of dying doing everyday things
+Hugo Montenegro built an interactive micromorts explorer, where one micromort is a one-in-a-million chance of dying. A die rolls the odds; a scrollable scale ranks 158 activities from an elevator ride (0.00067) to rabies once symptomatic (one million). Each row shows a best estimate, a 90% range and a quoted primary source, and the whole dataset is downloadable as CSV, JSON or SQLite under CC BY 4.0. It is a rare risk explainer that publishes its arithmetic and a validator that recomputes every number, rather than asking you to trust a chart.
+[Micromorts →](https://hugo0.com/micromorts) | [Hacker News →](https://news.ycombinator.com/item?id=50715275)
+
+### Take-Two's DMCA sweep disabled roughly 10,100 GitHub repos, most of them forks
+Take-Two Interactive's copyright campaign against GTA 6 recompilation projects escalated on December 1, when GitHub disabled about 1,000 repositories in the fxceless/victory-fork network; across four notices the removals reached roughly 10,100 repositories. One affected developer, who had only forked a project out of curiosity and written no code, documents that the notices name no specific proprietary file in his repo. He argues copyright is being used as product control, citing Sega v. Accolade and Sony v. Connectix on interoperability. GitHub found no valid anti-circumvention claim but still removed the repos.
+[DeraPage →](https://blog.dera.page/posts/gta-6-weaponization-of-copyright/) | [Hacker News →](https://news.ycombinator.com/item?id=50720975)
+
+### Cryptopocalypse: the AI-lab encryption scare that broke nothing
+Ben Recht's argmin post dismantles a Thanksgiving-week rumor that AI labs had cracked encryption. Scott Aaronson's post triggered a whisper campaign, a viral claim that a company had broken 2048-bit RSA, and a Guardian story; Musk amplified it. On Monday Anthropic published the actual result: a galactic quasipolynomial-time quantum algorithm against one proposed post-quantum scheme - galactic meaning it needs more bits than atoms in the universe, quantum meaning a machine that does not exist. Shor's 1994 algorithm was non-galactic and quadratic, and RSA still stands 32 years later.
+[argmin →](https://www.argmin.net/p/cryptopocalypse) | [Hacker News →](https://news.ycombinator.com/item?id=50716305)
+
+## Stock Watch
+### Session read
+Indian equities closed broadly lower, PSU banks weakest: SBIN ₹1128.70 (-0.62%), UNIONBANK ₹212.47 (-1.57%), HDFCNIFBAN ₹65.53 (-1.07%). JIOFIN ₹220.89 (-1.11%), GROWWGOLD ₹12.04 (-0.82%), TATAGOLD ₹12.00 (-0.74%), NTPCGREEN ₹81.85 (-0.22%), ICICIB22 ₹118.16 (-0.97%). Risk-off across banks, gold and infrastructure.
+
+
 ## Daily Tech Digest, 2026-12-01: Anthropic's Lattice Attack Is Asymptotic, Not a Break - CIRG Says Keep Migrating
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-01.html
 # Daily Tech Digest, 2026-12-01: Anthropic's Lattice Attack Is Asymptotic, Not a Break - CIRG Says Keep Migrating
