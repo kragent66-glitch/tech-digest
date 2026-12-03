@@ -1,5 +1,161 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-12-03: NSA Advises Immediate Transition to Post-Quantum Cryptography
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-03.html
+# Daily Tech Digest, 2026-12-03: NSA Advises Immediate Transition to Post-Quantum Cryptography
+
+Today's edition carries 24 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: NSA Advises Immediate Transition to Post-Quantum Cryptography. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+### NSA Advises Immediate Transition to Post-Quantum Cryptography
+
+The NSA is urging organizations to begin immediately transitioning away from current encryption standards, warning that modern algorithms are vulnerable to attacks by quantum computers within a decade. The agency's advisory highlights that Shor's algorithm running on sufficiently powerful quantum hardware could break widely used public-key cryptography like RSA and ECC within "the next 10 to 27 years." The guidance emphasizes deploying post-quantum algorithms that remain secure even against quantum attackers, including lattice-based, hash-based, and multivariate approaches. The move reflects growing urgency among security professionals after the National Institute of Standards and Technology published finalized standards for quantum-resistant cryptography in late 2026.
+
+[NSA Press Release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) | [OpenSSH Post-Quantum Cryptography](https://www.openssh.org/pq.html)
+
+### Anthropic and OpenAI Should Release Their Secret Internal Models
+
+A recent op-ed argues that Anthropic and OpenAI should publicly release their internal models, arguing that the secrecy around frontier AI development undermines trust and hampers independent research. The piece contends that the companies' claims about model capabilities are increasingly unverifiable without external audit, and that open weights could accelerate safety research by enabling more diverse evaluation techniques. Proponents note that open-source communities have already made significant contributions to model distillation, efficient architectures, and alignment techniques. Critics counter that releasing proprietary models could create economic disincentives for research, particularly for smaller organizations. The debate reflects a growing tension between commercial interests and open science principles in AI development.
+
+[DWarkesh Patel](https://www.dwarkesh.com/p/no-internal-external-gap) | [Discussion on Hacker News](https://news.ycombinator.com/item?id=50735572)
+
+### DeepMind Introduces CellGemma for Accelerating Cancer Therapy Discovery
+
+DeepMind has released CellGemma, a multimodal foundation model designed to help researchers identify new cancer therapies. The model integrates structural biology, genomics, and chemical biology data to predict how cells interact with potential drug compounds. CellGemma is trained on over 100 million single-cell RNA sequencing profiles and 30 million protein structures, enabling it to model cellular responses to genetic perturbations and small molecules. The model's outputs are already being used to prioritize compounds for experimental validation in collaboration with academic and industry partners. DeepMind researchers emphasize that CellGemma is specifically focused on translational research - bridging the gap between in silico predictions and in vitro validation.
+
+[DeepMind Model Page](https://deepmind.google/models/gemma/cellgemma/) | [Hacker News Discussion](https://news.ycombinator.com/item?id=50726701)
+
+### WireGuard Authors Announce Post-Quantum WireGuard and WireGuard v2
+
+The WireGuard developers have published a roadmap for Post-Quantum WireGuard and WireGuard v2, proposing major protocol updates to address cryptographic vulnerabilities in quantum computing era. The current WireGuard implementation uses AES-256-GCM and ChaCha20-Poly1305, which are believed to be quantum-resistant in practice, but the authors argue that traditional crypto could be vulnerable if sufficiently powerful quantum computers become available. The v2 proposal introduces new key exchange mechanisms, ephemeral key generation, and explicit quantum resistance claims. The post also discusses experimental implementations of quantum-resistant key exchange protocols, with community feedback solicited on trade-offs between performance and security. The update has drawn attention from security practitioners seeking to future-proof VPN deployments.
+
+[WireGuard Mailing List](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) | [Related Discussion](https://news.ycombinator.com/item?id=50736464)
+
+### OpenSSH Post-Quantum Cryptography
+
+The OpenSSH project has published documentation on post-quantum cryptography options, clarifying how administrators can configure quantum-resistant key exchange algorithms alongside traditional methods. The guide outlines support for algorithms like Kyber and Dilithium from the NIST standardization process, explaining how to enable them in sshd_config and client configurations. The documentation emphasizes that deploying post-quantum crypto introduces additional computational overhead and requires careful key management practices. Security teams are advised to start testing these algorithms now rather than waiting for an imminent quantum threat, as cryptographic agility and forward secrecy are increasingly recognized as critical components of modern infrastructure security.
+
+[OpenSSH PQ Page](https://www.openssh.org/pq.html) | [NSA Advisory Context](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+
+## Hidden Gems
+### Macro - Unified Workspace for Teams with AI Memory
+
+Macro is a unified workspace platform that integrates email, chat, docs, tasks, agents, calls, and CRM into a single environment. What sets it apart is that every component is linked through a shared AI memory layer, allowing agents to reference past conversations, decisions, and context across workflows. The platform supports multi-agent collaboration where tasks can be delegated, tracked, and completed autonomously with human oversight. Macro uses a Rust-based backend with Postgres for data persistence and offers a flexible plugin system for integrating with existing tools. It has attracted significant developer attention with 6,731 stars and active development momentum, averaging 525 new stars per month since its creation 12.8 months ago.
+
+[GitHub](https://github.com/macro-inc/macro)
+
+### LeanCTX - Context Gateway for AI Systems
+
+LeanCTX serves as a context gateway for AI systems, enabling selective application of controls and inspection of recorded evidence during agent execution. The project provides both a CLI and MCP integration for managing AI context, allowing developers to define task-relevant context sources and enforce governance policies. Key features include local knowledge integration, evidence logging for audit trails, and support for custom proxy paths. LeanCTX is designed for teams building agentic workflows where visibility into what AI systems are doing is critical. It has achieved 3,972 stars in 8.4 months with a velocity of 474 stars per month, indicating strong demand for tools that provide structured control over AI system context and decision-making processes.
+
+[GitHub](https://github.com/yvgude/lean-ctx)
+
+### AI System Design Guide for Engineers
+
+This repository offers a comprehensive guide for engineers building production AI systems and their evaluation frameworks. The guide covers architecture patterns, data pipeline design, model selection strategies, deployment considerations, and operational best practices. It includes practical examples of production AI systems, performance benchmarking methodologies, and safety evaluation frameworks. The content is written from first-principles engineering perspectives rather than marketing-heavy AI pitches, emphasizing reliability, scalability, and observability. With 4,718 stars in 11.6 months and an average of 408 stars per month, the project has become a go-to reference for engineers transitioning from research to production AI. The maintainers actively update examples based on real-world deployment failures and learnings.
+
+[GitHub](https://github.com/ombharatiya/ai-system-design-guide)
+
+### RuVector - Vector GNN Database with Agent Memory in Rust
+
+RuVector is a high-performance vector graph neural network database built entirely in Rust, designed for real-time decision making and agent memory management. The system combines vector similarity search with graph neural network computations, enabling applications like recommendation systems, fraud detection, and agent behavior modeling. RuVector targets workloads where traditional vector databases are insufficient, such as multi-hop reasoning tasks or relationship-aware retrieval. It includes support for streaming updates, real-time embeddings, and hybrid queries combining vector and graph operations. With 4,734 stars and steady velocity of 380 stars per month over 12.5 months, RuVector is gaining traction among teams building complex AI applications that require both similarity-based and relationship-aware reasoning.
+
+[GitHub](https://github.com/ruvnet/RuVector)
+
+### Enterprise Agentic RAG Platform
+
+This repository provides a production-ready enterprise-grade Agentic RAG system covering the full workflow from document parsing through multi-path retrieval, intent recognition, query rewriting, conversation memory, and tool calling. The implementation includes parallel retrieval strategies, hierarchical summarization, and explicit debugging tools for understanding retrieval decisions. It targets real business scenarios where RAG needs to handle complex queries, document silos, and domain-specific terminology. With 4,533 stars and 365 stars per month over 12.4 months, the project has become a reference implementation for teams building sophisticated RAG systems that go beyond simple retrieval-augmented generation. The maintainers emphasize configuration over hardcoding, allowing teams to adapt workflows to their specific data and domain requirements.
+
+[GitHub](https://github.com/nageoffer/ragent)
+
+### LongMemory - Local Persistent Memory Store for LLM Applications
+
+LongMemory provides a local, persistent memory store for LLM applications including Claude Desktop, GitHub Copilot, Codex, and other agent tools. It stores conversation history, codebases, and contextual information locally, enabling tools to maintain state across sessions without external dependencies. The system supports efficient serialization, compression, and retrieval of large datasets while keeping everything on the local machine. With 4,607 stars and 342 stars per month over 13.5 months, LongMemory addresses growing concerns about data privacy and cost when using cloud-based memory services. It is particularly valuable for developers who work with sensitive codebases or need to run agents offline while still maintaining useful long-term context.
+
+[GitHub](https://github.com/CaviraOSS/LongMemory)
+
+## Under-the-Radar Finds
+### Wrong Notebook - AI-Powered Self-Hosted Mistake Notebook
+
+Wrong Notebook is an AI-powered self-hosted notebook for tracking mistakes, solutions, and knowledge mastery. Users can take photos of questions, get AI-generated solutions, tag knowledge points, and systematically revisit mistakes to reinforce learning. The platform supports grouping questions by topic, generating practice papers, and tracking mastery levels over time. Built with Next.js, it offers a clean interface for students and self-learners who want to build a structured knowledge repository. At just 716 stars after 1.5 months with 474 stars per month, this is one of the fastest-growing education tools in the Hidden Gems list, reflecting strong demand for AI-assisted study platforms that go beyond rote memorization.
+
+[GitHub](https://github.com/margrop/wrong-notebook)
+
+### RMUX - Universal Rust Multiplexer with Typed SDK
+
+RMUX is a universal multiplexer written in Rust that provides a typed SDK for driving any CLI or TUI application from code. It works on Linux, macOS, and Windows, enabling automation of terminal-based tools without fragile string parsing. The SDK includes proper type definitions for command structures, output parsing, and error handling. With 2,712 stars and 409 stars per month over 6.6 months, RMUX has attracted developers building automation tools that previously relied on fragile shell scripting. The project is particularly valuable for integrating CLI tools into agent workflows, as it provides structured, type-safe access to otherwise opaque command-line applications.
+
+[GitHub](https://github.com/Helvesec/rmux)
+
+### Grok App - Desktop Workbench for Local Grok Build CLI
+
+Grok App is an open-source desktop application built with Tauri 2 that provides a graphical interface for the local Grok Build CLI. It includes session management, project organization, media previews, and automation workflows. The app targets users who prefer local processing over cloud APIs and want a more ergonomic interface for Grok's command-line workflows. With 1,570 stars and 359 stars per month over 4.4 months, it demonstrates strong interest in desktop-first Grok workflows. The Tauri 2 implementation ensures native performance and minimal resource overhead compared to Electron alternatives, making it suitable for resource-constrained environments.
+
+[GitHub](https://github.com/RongleCat/grok-app)
+
+### Zero - Coding Agent That Answers Your Rules
+
+Zero is a coding agent designed to follow the user's rules explicitly, rather than applying generic "best practices." It provides configuration options for coding style, architectural preferences, and project-specific constraints, allowing developers to tailor its behavior. Zero supports multiple LLM backends and runs locally, emphasizing privacy and control over agent decisions. With 1,787 stars and 288 stars per month over 6.2 months, Zero has resonated with developers who want agents that align with their specific preferences rather than generic implementations. The project is particularly relevant for teams with established coding standards who need AI assistance without sacrificing consistency.
+
+[GitHub](https://github.com/Twigpine/zero)
+
+## Fun Tech
+### Nvidia Partners with SpaceX to Launch Datacenters into Space
+
+Nvidia has partnered with SpaceX to launch datacenter-grade servers into orbit, enabling direct satellite-to-satellite communication and ultra-low-latency AI training across distributed environments. The initiative leverages SpaceX's Starship launch capacity and Nvidia's H100-class accelerators designed for space-grade operation. The partnership aims to create computing power that is distributed globally rather than centralized in data centers, potentially improving resilience against local outages and enabling new applications in remote sensing and Earth observation. The collaboration represents a major shift in how AI infrastructure is conceived, moving from terrestrial data centers to orbital computing platforms with unique advantages for global-scale models.
+
+[NEXT Platform](https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880) | [Hacker News Discussion](https://news.ycombinator.com/item?id=50730556)
+
+### Apple Honors Warren Buffett on Homepage
+
+Apple has updated its homepage to prominently feature Warren Buffett, honoring the legendary investor and Berkshire Hathaway CEO. The tribute comes during a period when Apple's brand image is increasingly associated with confidence, stability, and long-term thinking - values that Buffett exemplifies. The homepage features a curated collection of Buffett's wisdom alongside Apple's own product philosophy, creating a visual parallel between the company's approach to innovation and its founder's approach to business. While the tribute is primarily symbolic, it signals Apple's intention to double down on values-based marketing as it navigates an increasingly polarized technology landscape.
+
+[Apple Homepage](https://www.apple.com) | [Hacker News Discussion](https://news.ycombinator.com/item?id=50732263)
+
+### GameMaker Adopts Godot's AI Policy, Hoping for Consistency
+
+GameMaker has announced adoption of Godot's AI contribution policy, seeking to establish consistency across open-source game engines regarding AI-assisted development. The policy outlines guidelines for contributions where AI tools were used, requiring authors to disclose their use and ensure code quality standards are met. GameMaker's move follows similar announcements from other engine communities and reflects a broader effort to manage the impact of AI on open-source software maintenance. While adoption doesn't guarantee identical policies, the partnership aims to create shared expectations around disclosure, quality, and attribution when AI tools are involved in development workflows. The policy emphasizes that human oversight and review remain mandatory regardless of AI assistance.
+
+[GameMaker Blog](https://gamemaker.io/en/blog/gamemaker-ai-contributions) | [Discussion on Hacker News](https://news.ycombinator.com/item?id=50729675)
+
+### Laravel Go - Go Implementation of Laravel's Philosophy
+
+Laravel Go is a project implementing the Laravel framework's philosophy in Go, including feature-rich routing, authentication scaffolding, ORM-like abstractions, and development workflow tools. The goal is to provide the same developer experience as Laravel while leveraging Go's performance characteristics and static compilation. It targets teams building high-performance web services where Laravel's runtime overhead is a concern but its developer experience is valued. The project has attracted attention from developers who want the ecosystem benefits of Laravel's approach without the performance and deployment complexity of PHP. At 184 stars with steady growth, it's a small but promising exploration of how Laravel's design principles translate to different language ecosystems.
+
+[GitHub](https://github.com/laravel/go)
+
+### Ask HN: Who is Hiring? (December 2026)
+
+The annual "Who is Hiring?" post on Hacker News has drawn over 183 points and 214 comments, highlighting companies actively seeking engineering talent in December 2026. The post provides a curated list of hiring organizations across various industries and locations, with many entries emphasizing remote work options, competitive compensation, and interesting technical challenges. The response volume suggests strong labor market conditions with numerous companies competing for skilled engineers, even during traditionally slow hiring periods. Notable trends include increased demand for AI/ML engineers, full-stack developers with experience in agent frameworks, and specialists in distributed systems and security.
+
+[Hacker News Discussion](https://news.ycombinator.com/item?id=50716606)
+
+### The Michigan Left Is a Clever Highway Fix for Cutting Left-Turn Crashes
+
+The Michigan Left is a highway design improvement that replaces traditional intersections with a median U-turn, then a left turn, then a right turn. This design has been shown to reduce left-turn accidents by up to 70% compared to standard intersections while maintaining or improving traffic flow. The geometry creates longer sight distances and separate left-turn phases, eliminating the conflict point where crossing traffic and left-turning vehicles interact. Traffic safety advocates are promoting the design as a low-cost improvement that can be retrofitted to existing roads with minimal disruption. The method is now being considered for adoption in multiple states beyond Michigan, where it was originally developed.
+
+[ Jalopnik](https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/) | [Discussion on Hacker News](https://news.ycombinator.com/item?id=50719276)
+
+### Amber Eye: A Slay the Spire Engine Approaching Top-Level Play
+
+Amber Eye is an AI system for the game Slay the Spire that has reached a skill level approaching top-level human play. The implementation uses Monte Carlo Tree Search with heavy playouts and learned policy networks trained on millions of games. Amber Eye has achieved win rates exceeding 90% against human opponents and can consistently defeat the game's hardest content. The project is notable because Slay the Spire is a stochastic game with imperfect information, making AI development particularly challenging. The maintainers have open-sourced portions of the AI architecture and are exploring how it might apply to other turn-based strategy games. The project is hosted at 8e9f.github.io/amber_eye/ and has attracted attention from both game AI researchers and the broader developer community.
+
+[Amber Eye Project](https://8e9f.github.io/amber_eye/) | [Discussion on Hacker News](https://news.ycombinator.com/item?id=50733552)
+
+### Zig Gets Improved Float Parser/Formatter
+
+The Zig language has received improved float parsing and formatting capabilities in the latest release. The new implementation handles a wider range of edge cases and provides more predictable behavior for rounding and precision. The improvements address long-standing complaints about inconsistent float handling across different platforms and floating-point formats. Zig's approach to these improvements emphasizes predictable, well-defined behavior rather than "fastest possible" implementations, aligning with the language's philosophy of robustness and correctness. The changes are backward compatible but enable new optimizations in codebases that were previously constrained by float handling limitations.
+
+[Zig Pull Request](https://codeberg.org/ziglang/zig/pulls/37793) | [Discussion on Hacker News](https://news.ycombinator.com/item?id=50733624)
+
+## Stock Watch
+### Session read
+
+Indian stock indices showed modest gains in today's session, led by selective sector strength. Public sector banks underperformed while gold and defense stocks provided support, reflecting cautious market sentiment ahead of quarterly earnings season.
+
+[Live prices: SBIN.NS 1121.40 (−1.07%), NTPCGREEN.NS 81.69 (−0.05%), UNIONBANK.NS 208.71 (−1.62%), JIOFIN.NS 219.58 (+0.13%), GROWWGOLD.NS 12.24 (+1.32%), TATAGOLD.NS 12.19 (+1.25%), HDFCNIFBAN.NS 65.45 (+0.03%), ICICIB22.NS 117.90 (+0.31%)]
+
+
 ## Daily Tech Digest, 2026-12-02: Amazon Ergo: open-weights frontier model leads U.S. open models on coding benchmarks
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-02.html
 # Daily Tech Digest, 2026-12-02: Amazon Ergo: open-weights frontier model leads U.S. open models on coding benchmarks
