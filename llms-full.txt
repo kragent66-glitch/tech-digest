@@ -2761,6 +2761,88 @@ GenLayer's project boilerplate for building "intelligent contracts" on their blo
 **Why it matters.** The stories today paint a picture of an industry simultaneously consolidating (Stripe buying OpenRouter at $7B+), exposing its vulnerabilities (Microsoft's 8-month Copilot patch delay), and building the tooling layer that will determine which AI agents actually ship to production (the skills explosion, orchestration frameworks, memory systems). The Samsung foundry price hikes and Fractile's $6.5B valuation remind us that the physical infrastructure — the chips and the foundries — remains the bottleneck. And the GitHub Trending data makes one thing clear: the market has moved past "build one agent" to "manage a fleet of agents." The winners will be those who own the metering, routing, memory, and orchestration layers — not just the models themselves.
 
 
+## Sparse Model Economics: How 3.8B Active Parameters Beat Dense 27B on Cost per Task
+Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-05.html
+# Sparse Model Economics: How 3.8B Active Parameters Beat Dense 27B on Cost per Task
+
+Alibaba's Qwen4-35B-A3B, released on 4 December 2026 under Apache 2.0, scores 25 on the Artificial Analysis Intelligence Index v5.0.2 and costs $0.55 per index task. Alibaba's own dense Qwen3.8-27B scores 20 and costs $3.53 per task. That is a 6.4x cost gap for a five-point intelligence gain, and it is the cleanest demonstration yet of the rule that now governs model economics: you pay for active parameters per token, not for the weights on disk. For anyone budgeting agents, the practical consequence is that price per million tokens has stopped being a useful planning number. Cost per completed task, cache hit rate and output length are the variables that decide the bill.
+
+## The Qwen4-35B-A3B result in numbers
+
+Qwen4-35B-A3B is the first open-weight model in the Qwen 4 family, following the closed Qwen4-Max flagship launched in mid-November. The headline specification is a native multimodal mixture-of-experts model with a 1,048,576-token context window and text, image and video input. In its launch post on X, the Qwen team stated that the model "outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size", adding that it "runs on a single GPU when quantized".
+
+Artificial Analysis measured the claim against the rest of the open-weight field. At xhigh reasoning effort, Qwen4-35B-A3B scores 25, five points ahead of Thinking Machines Lab's Inkling 2 Mini (20), Nanbeige4.3-33B (20) and dense Qwen3.8-27B (20). It also edges out InclusionAI's Ling-3.2-air (23), which has 124B total parameters and 5.5B active, and it sits above Google DeepMind's Gemma 4 26B A4B, which scores 4 despite a similar 3.8B active footprint. The next open-weight model to score higher on either parameter frontier is Alibaba's own 176B Qwen3.8-Flash-Next, at 28.
+
+The benchmark movement is concentrated where agent work actually happens. Terminal-Bench 4.1 rose 16 points to 21.2%, and CritPt v2 physics rose 10 points to 13.5%. Humanity's Last Exam Diamond dipped four points to 11.1%, the one clear regression.
+
+## Why total parameter counts stopped predicting cost
+
+A dense model with N parameters costs roughly 2N floating point operations per generated token, so parameter count was a direct proxy for work. Sparse routing broke that link, and the break has widened every quarter.
+
+TokenClimate's tracking of active ratios shows the direction clearly. Mixtral 8x7B activated 13B of 47B parameters in January 2024, a 27.7% ratio. DeepSeek-V3 dropped to 5.5%, Llama 4 Maverick to 4.3%, and Kimi K2 to 3.2%. By 2026 the band is 3% to 5%. Kimi K3 carries 2,800B total parameters and activates 104B, or 3.7%. DeepSeek-V4-Pro activates 49B of 1,600B, or 3.1%. Compute per token has stayed roughly flat while the mass of weights to host has grown by more than an order of magnitude.
+
+The canonical example is a 1T-parameter MoE with 32B active: it has the inference cost profile of a 32B dense model and access to a trillion parameters of routed capacity. That decoupling is the single most important architectural shift in frontier models since attention, and it explains why a 56.8B model can undercut a 27B model by 6.4x on cost per task while beating it on the index.
+
+## The weights you still have to host
+
+Sparse routing cuts compute, not memory. Every expert stays resident because the router cannot know in advance which ones a token will need, so provisioning follows total parameters. Qwen4-35B-A3B makes that split unusually visible.
+
+The "35B" name covers the language model only. The full checkpoint is 56.82B parameters, about 113.68 GB in unquantized BF16 across 33 safetensors shards. Inside the core are 256 experts, of which eight routed experts plus one shared expert fire per token, accounting for roughly 3B active parameters. The remaining 22B sit in two auxiliary modules: a 20B n-gram embedding table storing 10 million bigrams and trigrams at layer two, and a 2B multi-token prediction head that enables native speculative decoding. The n-gram table adds factual and structural quality without accelerator compute, and in local deployments it can live on an SSD rather than in VRAM.
+
+The long context is handled by a 40-layer hybrid attention layout, with 10 repeating blocks that each pair three Gated DeltaNet linear-attention layers against one Qwen Sparse Attention layer, joined by four-branch gated residual connections. Linear attention keeps the KV cache from exploding across a million tokens, while periodic sparse attention preserves recall over hundreds of pages.
+
+The practical payoff is a local footprint of roughly 18 GB to 25 GB depending on quantization and context. Unsloth's 3-bit dynamic GGUF fits in about 18 GB at short context with the n-gram table offloaded to disk, and LM Studio's ready-to-run build needs around 22 GB. That is a 24 GB MacBook Air or a 32 GB Windows laptop, against four to five times the memory for Qwen3.8-Flash-Next.
+
+## Cost per task is the only price that predicts the bill
+
+Artificial Analysis computes cost per task by multiplying the input, cached and output tokens a model actually consumes across its evaluations by list prices, then weighting each evaluation the same way as the Intelligence Index. It is not a blended rate applied to a fixed token mix. That distinction matters because models differ enormously in how many tokens they spend to reach an answer.
+
+Gemini 4 Neon is the clearest illustration on the closed side. Google charges $3 per million input tokens and $15 per million output, with cached input at $0.15. At the default high thinking level, Neon averages $3.74 per index task and writes 90,188 output tokens to get there. Multiply those output tokens by $15 and output accounts for roughly $1.35 of the $3.74, about 36%. The other $2.39 is input, the context an agent re-reads every turn. At xhigh, Neon spends 141,631 output tokens and $6.44 per task for 1.8 extra index points.
+
+Compare that with GPT-6.2 Astra, which has a higher sticker rate than Neon but costs $2.07 per task because it writes about 17,800 tokens instead of 90,200. Neon scores 59.6 at high, Astra 60.1. Gemini 4 Carbon, at $4 and $20 from 1 December, costs $7.76 per task for 60.0 points, twice Neon's cost for a rounding-error difference in score. Claude Opus 5.5 lands at 59.1 points for $10.04. On this axis, Qwen4-35B-A3B at $0.55 is 6.8x cheaper than Neon at high effort and 18x cheaper than Opus 5.5.
+
+The lesson is not that smaller models are always cheaper. It is that a cheap rate card and a cheap task are different things, and that reasoning length is a billing parameter as much as an accuracy one.
+
+## Cache hit rate is the largest lever you control
+
+Every provider now discounts repeated prefixes by roughly 95%, and the discount is where agent budgets are won or lost. Qwen Cloud prices Qwen4-35B-A3B at $0.06 per million input tokens and $0.36 per million output, with cache hits at $0.003 per million for both implicit hits and explicit cache reads. Cache creation costs $0.075 per million for five-minute storage and $0.12 for one hour. Artificial Analysis computes a blended rate of $0.0501 per million tokens under its standard 7:2:1 cache-hit, input and output mix.
+
+At $0.06 per million input, the model is already close to free for reading. The cost structure shifts almost entirely to output tokens and to cache misses. A worked example from the Gemini side shows the scale: loading a 500,000-token contract bundle and asking 100 questions at 2,000 output tokens each costs $153 with no caching and $11.93 if 99 of the 100 follow-ups hit the cache, a 92% saving. That assumes every follow-up hits, which implicit caching does not guarantee. Gemini requires a 4,096-token minimum for a cache hit, orders the prompt so large common content sits at the front, and re-processes the last 2,050 tokens at full input rate in agent loops that add less than that per turn.
+
+For open-weight deployments the same logic applies through vLLM, SGLang or TensorSpeed prefix caching, except the operator controls the cache policy instead of inheriting it. Serving Qwen4 locally with a stable system prompt and append-only conversation history is the difference between an $18 GB laptop running a cheap assistant and the same laptop burning its context window on every turn.
+
+## The energy and hardware footprint MoE does not shrink
+
+The efficiency story has a second half that vendors usually omit. The best independent measurement available comes from PEReN, working for the French regulator Arcep, published in May 2026. The study measured 22 open models from 3B to 123B parameters on the Jean Zay supercomputer across consumer use cases. Against dense models with the same total parameter count, MoE cut GPU energy by 45% on average. Against dense models with the same active parameter count, the same study found MoE uses more. Eight-bit quantization cut energy 39%. Turning reasoning on added 92% on average and up to 849% on code.
+
+The authors state their own limits: open models only, nothing above 123B parameters, and GPU consumption alone, when host processors account for around a third of the total. The conclusion they draw is that capping consumption does not necessarily mean trading away performance, and that frugal models match large ones on given use cases.
+
+Memory is the cost that does not shrink. DeepSeek's technical report for V3 put the minimum deployment unit in the generation phase at 320 GPUs for a model activating 37B parameters per token. Open inference engines serve the same weights on eight H200s at reduced precision, so 320 is an operational choice tied to latency and throughput targets rather than a hard memory floor. DeepSeek's published 24-hour production measurement is more instructive: an average of 1,814 H800 GPUs running continuously, $87,072 of infrastructure per day, serving 608B input tokens and 168B output tokens, a blended $0.11 per million tokens. That means cheap tokens on an expensive fleet.
+
+Manufacturing follows the same pattern. An eight-H100 board carries 1,312 kgCO2e of embodied carbon, 42% of it in memory, and the next generation rises to 2,274 kgCO2e at 49% memory. MoE shifts load from compute to memory, so the architecture that cuts per-token energy increases the hardware footprint per deployed model. No published study joins those two halves into a single per-request figure, which is why any claim that sparse models are straightforwardly greener should be treated as unproven.
+
+## What builders should take from this
+
+Three practical rules follow from the 2026 data. First, shortlist on cost per task inside a quality band, not on price per million tokens. A model that writes 90,000 tokens to solve a task is not cheaper than one that writes 18,000 because its rate card is lower.
+
+Second, measure your cache hit rate before you commit to a provider. In agent workloads the input side dominates the bill, and a prompt that changes every turn silently removes the 95% discount that made the budget work.
+
+Third, treat the memory footprint as a separate decision from the compute footprint. Qwen4-35B-A3B is cheap to serve through an API at $0.06 and $0.36, and it is also small enough to run air-gapped on a 24 GB laptop. Those are different products with different cost curves, and the Apache 2.0 license, a return to form after Qwen3.8-Flash-Next shipped under the more restrictive Qwen Community License 1.0, is what makes the second option legally simple. The trade-off is real: self-hosting removes per-token cost and adds capital, ops and idle capacity.
+
+The larger point is that the cost curve of intelligence moved again in 2026, and it moved through architecture rather than scale. A 56.8B model with 3.8B active parameters now beats a dense 27B model at one-sixth the cost per task. The teams that internalize what that means for routing, caching and deployment will run agent fleets at a fraction of last year's budget. The teams that keep shopping on sticker price will keep wondering why their bill does not match their arithmetic.
+
+## Sources
+
+- [VentureBeat: Qwen4-35B-A3B launch, architecture and pricing](https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops)
+- [Artificial Analysis: Qwen4-35B-A3B model page](https://artificialanalysis.ai/models/qwen4-35b-a3b)
+- [TokenClimate: Active parameters and mixture-of-experts](https://tokenclimate.com/en/course/active-parameters-mixture-of-experts)
+- [eesel: Gemini 4 Neon cost per task and caching](https://www.eesel.ai/blog/gemini-4-neon-pricing)
+- [Artificial Analysis: Gemini 4 Neon pricing](https://artificialanalysis.ai/models/gemini-4-neon)
+- [OpenRouter: Inkling 2 Mini](https://openrouter.ai/thinkingmachines/inkling-2-mini)
+- [PEReN for Arcep: generative AI environmental footprint study](https://www.peren.gouv.fr/fr/actualites/2026-05-21_iag_et_environnement/)
+- [DeepSeek-V3 technical report](https://arxiv.org/abs/2412.19437)
+
+
 ## Post-Quantum Migration in 2026: What the NSA Advisory Changes and What Breaks First
 Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-04.html
 # Post-Quantum Migration in 2026: What the NSA Advisory Changes and What Breaks First
