@@ -1,5 +1,134 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-12-06: Anthropic and OpenAI Issue Joint Statement on Recent Advances in Cryptography
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-06.html
+# Daily Tech Digest, 2026-12-06: Anthropic and OpenAI Issue Joint Statement on Recent Advances in Cryptography
+
+Today's edition carries 20 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: Anthropic and OpenAI Issue Joint Statement on Recent Advances in Cryptography. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+### Anthropic and OpenAI Issue Joint Statement on Recent Advances in Cryptography
+
+Both Anthropic and OpenAI released a joint statement outlining coordinated progress on post-quantum cryptography and secure key management for frontier models. The announcement highlights shared concerns about quantum computing threats to current public-key infrastructure and introduces a joint research agenda covering lattice-based signatures, hash-based signatures, and quantum-resistant random number generation. Both companies commit to integrating these protocols into their developer tooling and API standards over the next two years, including automatic migration paths for existing integrations. The move signals a rare moment of alignment in a competitive market, driven by shared regulatory and security pressures.
+
+[Anthropic →](https://www.anthropic.com/news/joint-statement-cryptography) | [Discussion →](https://news.ycombinator.com/item?id=50775641)
+
+### Mistral Vibe: The Coding Agent for Chonky Codebases
+
+Mistral AI introduced Vibe, a dedicated coding agent tuned specifically for large, multi-repository codebases. Vibe leverages Mistral’s lightweight models for fast contextual retrieval and combines them with a custom execution engine that supports CI/CD integration, dependency tracking, and test validation. The platform emphasizes minimal configuration and integrates directly with existing developer workflows via CLI and editor plugins, allowing teams to start using Vibe within hours. Mistral claims Vibe reduces onboarding time for complex monorepos by up to 40%, positioning it as an alternative to monolithic code intelligence tools.
+
+[Mistral →](https://mistral.ai/products/vibe/) | [Discussion →](https://news.ycombinator.com/item?id=50774578)
+
+### RSS Still Works
+
+A prominent RSS aggregation tool published a post arguing for the continued relevance of RSS feeds in an AI-dominated information ecosystem. The article demonstrates how RSS provides structured, user-controlled access to content while APIs and AI agents often prioritize publishers’ metrics over user preferences, leading to filtered and personalized feeds. It highlights real-world use cases in journalism, developer documentation, and academic publishing, and calls on creators and platforms to maintain feed support as a baseline, open standard. The post has resonated with developers seeking reliable, offline-first reading experiences that give them full control over what they consume.
+
+[Toolbox →](https://toolbox.rss.here.now/) | [Discussion →](https://news.ycombinator.com/item?id=50778105)
+
+### Yes, P-256 Is Probably Cooked
+
+A security researcher published an analysis questioning the long-term viability of the P-256 elliptic curve in the face of anticipated quantum advances. The article walks through the mathematical properties of P-256 and explains why widespread post-quantum migration is likely inevitable, even if quantum computers capable of breaking it do not yet exist. The post also surveys major standards bodies and certification schemes that have begun signaling timelines for deprecation, with some organizations planning to end support by 2032. The discussion has sparked debate about the pace of standardization and the security assumptions baked into widely deployed protocols that still rely on P-256 for compatibility.
+
+[Blog →](https://www.int08h.com/post/how-cooked-are-your-keys/) | [Discussion →](https://news.ycombinator.com/item?id=50775795)
+
+### OpenBridge Aims to Modernize Industrial UIs
+
+OpenBridge released an open design standard for industrial user interfaces with a web-based reference implementation. The proposal seeks to standardize common components - control panels, dashboards, diagnostic views - used across industrial software, with the goal of reducing fragmentation and improving accessibility for operators. The reference implementation is written in modern web stacks and includes examples for embedded and cloud deployments, using standardized input methods and visualization techniques that match industrial hardware capabilities. The project is early-stage but has already attracted interest from industrial software vendors and platforms looking for a more coherent foundation for their applications.
+
+[OpenBridge →](https://www.openbridge.no) | [Discussion →](https://news.ycombinator.com/item?id=50778049)
+
+## Hidden Gems
+### wonderwhy-er/DesktopCommanderMCP
+
+DesktopCommanderMCP is an MCP server that gives Claude full terminal control, filesystem search, and file editing capabilities. Built for teams who want AI assistants to navigate and modify local environments directly, it exposes system operations via a simple JSON-RPC interface that any agent can call. The project is maintained by wonderwhy-er and has gained significant traction with 10,538 stars and 438 stars per month since its creation. Topics include agent, AI, code-analysis, and code-generation, with a clear focus on making AI agents genuinely useful for real-world development workflows.
+
+[GitHub](https://github.com/wonderwhy-er/DesktopCommanderMCP)
+
+### zzet/gortex
+
+Gortex is a high-performance code-intelligence engine designed for AI agents and IDEs. It builds a semantic graph of code across multiple repositories, supports 257 languages, and can be accessed via CLI, MCP server, or API. By exposing only relevant code fragments, Gortex aims to reduce token usage by up to 50x compared to naive context windows, allowing agents to operate with dramatically smaller context windows while still accessing the information they need. The project is fully local and maintained by zzet, with 2,836 stars and 354 stars per month since its creation. Topics cover ai-tools, claude-code, code-analysis, and code-assistant.
+
+[GitHub](https://github.com/zzet/gortex)
+
+### basicmachines-co/basic-memory
+
+Basic-memory is an AI knowledge management system that enables conversations where models actually remember project-specific context across sessions. It stores information in a structured format that can be queried and updated incrementally, avoiding the need to re-explain details in each turn. The project supports multiple AI backends and provides integrations for common agent frameworks, making it easy to drop into existing workflows. With 4,854 stars and 201 stars per month since its creation, it has become popular among teams building persistent AI workflows. Topics include AI, claude, knowledge-management, and knowlege-graph.
+
+[GitHub](https://github.com/basicmachines-co/basic-memory)
+
+### delibae/claude-prism
+
+Claude-prism is an offline-first scientific writing workspace built around Claude. It combines LaTeX typesetting, Python execution, and a growing library of scientific skills that run locally, allowing researchers to perform calculations, generate figures, and write manuscripts without relying on external services. The project targets researchers and academics who need reproducible workflows for writing, calculation, and visualization without relying on external services. At 1,872 stars and 197 stars per month since creation, it has gained traction among researchers. Topics cover academic, AI, claude, claude-code, and desktop-app, with a strong emphasis on privacy and local execution.
+
+[GitHub](https://github.com/delibae/claude-prism)
+
+### julyx10/lap
+
+Lap is an offline-first photo manager for large local libraries, featuring face recognition, duplicate detection, and image search. The application is designed for users with thousands or millions of photos who want to keep everything local while maintaining fast organization and powerful search capabilities. It supports face clustering, color-based tagging, and similarity search across all stored images, with results that remain local and never leave your machine. With 4,674 stars and 168 stars per month since its creation, lap has become a popular choice for power users managing massive photo collections. Topics include desktop-app, digital-asset-manager, duplicate-detection, face-recognition, and image-search.
+
+[GitHub](https://github.com/julyx10/lap)
+
+## Under-the-Radar Finds
+### AxiomCodeAI/axiomcodegraph
+
+axiomcodegraph turns any codebase into a knowledge graph grounded in formal methods, giving AI agents precise, formalized access to code-related information. It supports change-impact analysis and provides structured outputs for agents to query dependencies, understand refactoring effects, and optimize token usage by avoiding redundant reasoning. At 862 stars and 248 stars per month since creation, it is one of the fastest-growing projects in this category. Topics include ai-agents, ai-skills, antigravity, ast, and change-impact-analysis, positioning it as a foundational tool for rigorous, formal code intelligence.
+
+[GitHub](https://github.com/AxiomCodeAI/axiomcodegraph)
+
+### ByteAsk/cli
+
+ByteAsk/cli is an AI coding agent specialized for C and C++ projects. It integrates build, debug, sanitizer, and profiling tools directly into its workflow, allowing it to understand project structure and run diagnostics autonomously within a single session. The agent is a fork of OpenAI Codex CLI and has gained 967 stars with 192 stars per month since creation. Topics cover AI, C, CLI, codex, and coding-agent, making it a targeted tool for C/C++ developers who want AI-driven development assistance in the terminal.
+
+[GitHub](https://github.com/ByteAsk/cli)
+
+### RizRiyz/luvus
+
+Luvus serves as a mission control interface for AI agents, offering orchestration, monitoring, and debugging capabilities for multi-agent workflows. It tracks agent states, logs interactions, and provides visualizations that help developers understand how agents collaborate and where failures occur. With 1,024 stars and 187 stars per month since creation, it addresses a growing need for observability in agent systems. Topics include agent, agent-orchestration, AI, claude, and claude-code, positioning it as a coordination and debugging tool for teams running multiple agents simultaneously.
+
+[GitHub](https://github.com/RizRiyz/luvus)
+
+### agent-sh/computer-use-linux
+
+agent-sh/computer-use-linux provides native Linux desktop control for AI agents via AT-SPI, semantic trees, screenshots, and window targeting. It supports input across multiple compositors including GNOME, KDE, Hyprland, niri, COSMIC, i3, Sway, labwc, and other wlroots compositors, as well as X11, enabling agents to interact with real applications rather than simulated windows. At 993 stars and 146 stars per month since creation, it aims to make Linux desktop environments accessible to AI agents at a depth comparable to macOS control. Topics cover accessibility, agent, AI, at-spi, and claude, targeting teams building cross-platform agent interfaces.
+
+[GitHub](https://github.com/agent-sh/computer-use-linux)
+
+## Fun Tech
+### Owls in Towels
+
+Owls in Towels is a playful website featuring owls wrapped in towels, presented in a whimsical and surreal visual style that has garnered attention for its unique charm. The site has accumulated 326 points and 34 comments on Hacker News, with users responding both to the novelty and the aesthetic, creating a small but engaged community. While the project has no clear technical description beyond its playful presentation, it has garnered attention as an example of niche internet culture and meme-based projects that defy categorization.
+
+[Website →](https://owlsintowels.org/) | [Discussion →](https://news.ycombinator.com/item?id=50761662)
+
+### Brazil Sends Google the Bill for YouTube's Fake AI Doctors
+
+Brazilian authorities have sent a formal bill to Google over YouTube videos containing fake AI-generated doctors offering medical advice. The enforcement action follows widespread criticism of content that misleads viewers with AI-generated personalities endorsing specific treatments, leading to public health concerns. Google is being asked to pay penalties and must implement stronger verification and labeling processes for AI-generated medical content, including mandatory disclosure for any AI-created persona in medical contexts. The case has raised questions about liability for AI-generated misinformation and the responsibilities of platforms that host such content.
+
+[Report →](https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/) | [Discussion →](https://news.ycombinator.com/item?id=50777949)
+
+### The bitter lesson for agent memory
+
+A technical blog post examines how standard techniques for long-term memory in AI agents are failing and argues for more principled approaches. The author reviews existing solutions - vector stores, retrieval-augmented generation, episodic memories - and identifies shared pitfalls, including brittleness when schemas change, semantic drift over time, and lack of grounding in code or artifacts. The post concludes that many current memory systems are ad-hoc and that research should focus on architectures that can learn to organize information over time rather than continuing to patch individual implementations. The discussion has resonated with developers implementing agent memory systems in production.
+
+[Blog →](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | [Discussion →](https://news.ycombinator.com/item?id=50779419)
+
+### The need for at least a third mobile OS option
+
+A blog post argues that Android and iOS have become too dominant and that a viable third mobile operating system could improve choice and innovation. The author surveys existing alternatives and highlights technical and market barriers to adoption, including app ecosystems, hardware support, and app development tools, noting that many projects fail because they cannot reach critical mass. The piece concludes that even niche, community-driven OS projects deserve support as a counterweight to the duopoly, and that interoperability between ecosystems could reduce lock-in risks without requiring a single dominant alternative. The post has sparked debate about the feasibility of alternative mobile platforms and the role of niche projects in maintaining diversity.
+
+[Blog →](https://blog.ovalerio.net/archives/3359) | [Discussion →](https://news.ycombinator.com/item?id=50776982)
+
+### OpenEMR Electronic Health Record Platform Under Siege
+
+A security firm published a detailed report on recent attacks targeting OpenEMR, a widely used open-source electronic health record platform. The analysis documents exploit techniques used against vulnerabilities and calls for urgent patching and improved security practices in the open-source healthcare software community, noting that many deployments are using outdated versions. The report emphasizes that healthcare systems are high-value targets and that vulnerable deployments can expose sensitive patient data to exploitation. The incident has prompted discussions about vulnerability disclosure policies and the long-term sustainability of open-source medical software, with some contributors calling for better funding and security audits.
+
+[Report →](https://www.vulncheck.com/blog/openemr-under-siege) | [Discussion →](https://news.ycombinator.com/item?id=50772881)
+
+## Stock Watch
+### Session read
+HDFCNIFBAN led gains with +1.37% to 66.07, while SBIN.NS and UNIONBANK.NS rose 0.98% and 0.73% respectively. ICICIB22.NS followed with +0.72%, and GROWWGOLD.NS and TATAGOLD.NS fell 0.90% and 0.74% on a muted session.
+
+
 ## Daily Tech Digest, 2026-12-05: Qwen4-35B-A3B Ships: 3.8B Active Parameters, Native Video, 1M-Token Context, Apache-2.0
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-05.html
 # Daily Tech Digest, 2026-12-05: Qwen4-35B-A3B Ships: 3.8B Active Parameters, Native Video, 1M-Token Context, Apache-2.0
