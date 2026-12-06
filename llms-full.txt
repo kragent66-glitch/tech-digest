@@ -2890,6 +2890,92 @@ GenLayer's project boilerplate for building "intelligent contracts" on their blo
 **Why it matters.** The stories today paint a picture of an industry simultaneously consolidating (Stripe buying OpenRouter at $7B+), exposing its vulnerabilities (Microsoft's 8-month Copilot patch delay), and building the tooling layer that will determine which AI agents actually ship to production (the skills explosion, orchestration frameworks, memory systems). The Samsung foundry price hikes and Fractile's $6.5B valuation remind us that the physical infrastructure — the chips and the foundries — remains the bottleneck. And the GitHub Trending data makes one thing clear: the market has moved past "build one agent" to "manage a fleet of agents." The winners will be those who own the metering, routing, memory, and orchestration layers — not just the models themselves.
 
 
+## Truss and the Proof-Carrying Turn: Why AI-Written Code Now Ships With Proofs
+Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-06.html
+# Truss and the Proof-Carrying Turn: Why AI-Written Code Now Ships With Proofs
+
+On November 30, 2026, Sierra co-founder Bret Taylor published Truss, a prototype programming language built on one inverted assumption: code is no longer written by humans, so the language should optimize for human verification rather than human authoring. Its unit is the contract, its currency is the proof. Every provider of a contract ships a `package.proof` file that downstream programs replay instead of re-deriving. The idea is not new, it descends directly from proof-carrying code research in the 1990s, but the economics behind it have flipped: agents can now spend tokens generating proofs that were previously too expensive for anyone to write by hand. That makes Truss less a language launch than a proposal about where the reviewer's attention should go.
+
+## What Truss actually ships
+
+A Truss package is organized around a **contract**, which specifies data structures and functions plus their formally verified behavior: what they return, what memory they can access, and what state they can change. Implementations are called **providers**, and a contract can have several. A `Map` contract might be satisfied by a `HashMap` and a `SortedMap`, each with its own evidence file.
+
+The README's example replaces one element in a mutable slice of 64-bit words and returns the value it overwrote, with an explicit guard against buffer overflow:
+
+```
+contract ReplaceElement {
+  function replace(words: &mutable Slice, index: UInt64, value: UInt64) -> UInt64
+  requires index < words.len
+  ensures result == old(words[index])
+      and snapshot(words) == update(old(snapshot(words)), index, value)
+  terminates
+  effects { read(words), write(words) }
+}
+```
+
+The keywords carry the weight: `requires` is a precondition, `ensures` a postcondition, `terminates` rules out non-termination, `effects` declares which memory and system calls the function may touch. The implementation is three statements of ordinary code. Running `truss proof update` emits `package.proof`, and a program that depends on the contract binds it to a provider, checking the shipped evidence instead of rebuilding the argument.
+
+Three mechanisms make this scale beyond a single package. Callers depend only on the contract's claims, so they never re-verify a provider. The compiler proves that its translation preserves the body's observable behavior, which closes the gap between source and generated code. And a separate-compilation rule proves that the guarantee survives linking against any conforming implementation, which is the piece that makes verification composable across a dependency graph.
+
+The project is Apache-2.0, written in Rust, and Taylor describes it as a prototype meant to start a conversation, not a production tool. A first-commit audit by [Dark Factory Dev](https://darkfactory.dev/news/2026-11-30-midday/story-2) counted 2,886 `.truss` files and 419 `.proof` files landing in a single commit at 05:08 UTC. By the time [DEV.to's analysis](https://dev.to/frankchu/110897-proof-lines-vs-124617-code-lines-in-truss-44kb) pulled the repository on December 2, it had roughly 580 stars and 429 proof files.
+
+## The bottleneck the design is aimed at
+
+Review, not typing, now sets the pace of software delivery. The 2026 numbers are unusually consistent across independent datasets.
+
+JetBrains' Developer Ecosystem Survey 2026, covering more than 15,000 developers, reports that agents fully write about 47% of respondents' code, self-reported. Faros AI telemetry from 22,000 developers puts median time in pull request review up 441.5% between teams' lowest and highest AI-use quarters ([summary](https://ideatives.com/briefs/ai-written-code)). LinearB's 2026 benchmarks, drawn from 8.1 million pull requests, find agentic AI pull requests waiting 5.3 times longer for a reviewer than unassisted ones at the 75th percentile, 17.6 hours against 3.4 hours, and only 32.7% of AI-generated pull requests being accepted within 30 days against 84.4% for human-written ones ([LinearB](https://linearb.io/resources/ai-code-review-bottleneck)).
+
+The Harvard study of 655 firms, in its November 2026 revision, is the cleanest natural experiment: twelve months after adopting coding agents, pull requests per engineer rose 35.7%, resolved Jira issues rose 13.7% and was not quite statistically significant, and pull request review took 56.1% longer ([BeevR summary](https://beevr.ai/blog/ai-coding-agents-productivity-study)). More output, barely more shipped work, and a review queue absorbing the difference.
+
+That is the case for moving the check into the artifact. A reviewer facing a 400-line agent pull request has to reconstruct intent, then check implementation, then guess at edge cases the tests missed. A reviewer facing a contract checks one sentence about what the function must do, and a machine checks that the implementation matches it. The human task changes from "is this correct" to "does this say the right thing," which is smaller, though as the next sections show, not small.
+
+## Why the economics changed
+
+Formal verification was never technically impossible, only economically absurd outside a handful of projects, and the cases that shipped show the ratio. seL4's kernel proof consumed roughly 20 person-years for 8,700 lines of C.
+
+At AWS, the verified authorization engine runs over a billion requests a second, three times faster than its predecessor, and carries 11,570 lines of specification and proof for 2,751 lines of implementation ([ICSE 2025 paper](https://cdn.amazon.science/bb/40/22ac44f84f6d8eb625ac9666a00f/formally-verified-cloud-scale-authorization.pdf)). AWS's Cedar team wrote a 4,686-line soundness proof in 18 person-days and later moved its deepest proofs from Dafny to Lean because the automation did not reach far enough ([AWS Open Source blog](https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/)). Verus's SOSP 2024 evaluation reports 31,000 lines of proof for 6,100 lines of code across five systems.
+
+Those ratios assumed a human writing every proof line. The 2026 shift is that agents write them, badly at first, cheaply on retry, and the checker rejects wrong attempts instead of shipping them. Anthropic and Theorem reported in October that Claude patched bugs it found and then proved that compiled RISC-V builds of 239 fuzz entry points across 123 open-source libraries cannot crash on any input under 64 MB, under stated assumptions, in roughly 180 million lines of Rocq ([comparison guide](https://dbggr.dev/articles/proof-languages-compared)).
+
+Benchmarks are more mixed. On DafnyBench, the best single system reaches 92.7%. On whole repositories, the best agent fully solved 27 of 43 Lean projects in the Vero benchmark. On AlgoVeri, which gives 77 classic algorithms identical contracts in three languages, Gemini 3 Flash solved 40.3% in Dafny, 24.7% in Verus and 7.8% in Lean. Dafny's SMT-based automation wins for ordinary code properties, while Lean remains the tool for proofs a solver cannot find. Capability is real but uneven.
+
+## The token tax, measured
+
+Truss's README makes a specific budget claim: when you publish a package, you spend as many tokens generating proofs as you do writing the code. The published repository is the first place to test that.
+
+DEV.to's count found the standard library ships 110,897 lines of proof against 124,617 lines of Truss source, or 89 proof lines per 100 lines of code. Proof bytes are only 60% of code bytes, because proof lines are short and hash-heavy. The distribution matters more than the aggregate. Across 397 provider directories with a `package.proof`, the median proof is 15% the size of its implementation, and only 58 directories have proofs larger than their code. The tail is extreme: the `sort` package's single 1.52 MB proof is 41% of all proof bytes in the repository and 7.0 times its own implementation. Repo-wide, including the compiler and bootstrap code, the ratio drops to 43%.
+
+So the README's "as many tokens" framing holds for the library in aggregate and for the expensive packages, and overstates the cost of the median package by a wide margin. The practical reading for anyone budgeting an agent workflow: proofs are a 15% tax on typical packages and occasionally the entire bill. The same audit also found 1,433 lock files totaling 5.86 MB, more bytes than all the proofs combined, which makes dependency pinning the quiet second-largest artifact in a supply-chain-shaped language.
+
+None of this measures verification quality: the analysis did not build the compiler or replay a proof, and Truss publishes no benchmarks or independent security and performance evaluation.
+
+## The specification is the weak link
+
+Every proof is exactly as strong as the sentence it proves. This is where the optimistic version of the Truss story runs into evidence.
+
+In VeriBench, the theorems agents stated matched the intended ones about 10% of the time. In a 2026 SPARK case study, an agent produced 77.7k lines of Ada and SPARK cryptography and protocol code, GNATprove discharged 49,280 proof obligations, and the result still failed against OpenSSH: the agent had swapped two fields in SSH key derivation, every proof obligation was satisfied, the handshake succeeded, and the first encrypted packet failed, because the relevant property had never been specified. A Dafny study found that of 75 verified solutions to easy competition problems, only 32 passed the original tests, because the specs said nothing about speed and the generated Python was slow. CompCert's proof covers about 90% of the compiler, and Csmith found six wrong-code bugs in the unverified front end.
+
+The empty-list case is the cleanest illustration for anyone new to this: a sort function that returns an empty list satisfies "the output is sorted" until a second law requires the output to be a permutation of the input.
+
+This is why Truss's choice to put contracts at the package boundary is the interesting part, and also the risky part. Contracts are human-readable, which means they are the new review surface. A team that adopts this pattern has not eliminated review, it has relocated review from implementation to specification, where mistakes are quieter and more consequential.
+
+## Where Truss sits in the landscape
+
+The lineage is direct. George Necula's proof-carrying code work, published at POPL in 1997, established the architecture Truss reuses: the producer does the expensive work, the consumer runs a small deterministic check, and the trusted base stays minimal ([history](https://www.codehistory.org/formal-methods-verification-reliable-software/george-necula-and-proof-carrying-code)). Necula applied it to machine code so the proof traveled with the artifact that actually ran. Truss applies it to packages so the proof travels with the artifact that actually gets linked.
+
+Around it sits a mature, uneven tool landscape. Dafny is the friendliest for everyday code properties but has had no release since 4.11.0 in August 2025, and AWS reports that most code or environment changes broke at least one proof, delaying deployment by up to 14 days. Verus proves Rust, ships daily releases, and is used by Amazon for primitives in the Nitro Isolation Engine, but remains pre-1.0 with documented gaps ([Amazon Science](https://www.amazon.science/blog/developing-provably-correct-rust-code-with-verus)). Lean 4 has the most momentum, with mathlib's 293,386 theorems and Amazon funding. F* produced HACL*, verified cryptography shipped inside Firefox and CPython. Bend 2, released in September 2026, is the closest philosophical sibling: laws in one file, agent-written proofs in another, and a compiler that refuses code breaking a law, with a README that admits the compiler is "99% AI-written and not yet fully audited."
+
+Truss's distinct contribution is packaging. Existing verifiers assume you prove your own program in one build. Truss assumes a dependency graph in which each package carries evidence, each consumer checks evidence rather than re-deriving it, and separate compilation preserves the guarantee. That is verification shaped like a software supply chain, which is the only shape that survives contact with how modern software is assembled.
+
+## What to do with this now
+
+Treat Truss as research with a working artifact. It is a prototype with no benchmarks and no external audit.
+
+The transferable practices apply in any language. Have a person write or review the specification, because agent-authored specs are the measured failure mode. Run a cheat check on any agent-produced proof, rejecting `assume`, `sorry`, new axioms and edited specifications, since a proof that assumes its conclusion is worse than a test that fails. Keep the test suite, because tests catch what the spec did not say. Replay proof checks in CI so verification does not rot silently. Budget proof generation per package and expect a heavy tail rather than a flat percentage. And do not rewrite working software to chase a guarantee, which is Taylor's bet about the next decade, not a finding about this one.
+
+The interesting question Truss poses is not whether agents can write code. They already do, at a volume review cannot absorb. The question is whether the artifact a human signs off on should be 400 lines of implementation or one paragraph of contract. Truss argues for the paragraph, and the 2026 data on review time suggests something has to change. Whether contract review turns out to be cheaper and safer than code review depends on a discipline that no compiler can supply: writing down what the software is actually supposed to do.
+
+
 ## Sparse Model Economics: How 3.8B Active Parameters Beat Dense 27B on Cost per Task
 Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-05.html
 # Sparse Model Economics: How 3.8B Active Parameters Beat Dense 27B on Cost per Task
