@@ -1,5 +1,101 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-12-07: Gemini 4 Neon Debuts at #3 on the Artificial Analysis Index at $3/$15 per Million Tokens
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-07.html
+# Daily Tech Digest, 2026-12-07: Gemini 4 Neon Debuts at #3 on the Artificial Analysis Index at $3/$15 per Million Tokens
+
+Today's edition carries 21 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: Gemini 4 Neon Debuts at #3 on the Artificial Analysis Index at $3/$15 per Million Tokens. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+### Gemini 4 Neon Debuts at #3 on the Artificial Analysis Index at $3/$15 per Million Tokens
+Google put Gemini 4 Neon into the Gemini API, AI Studio, Antigravity and the Gemini app on November 18. At its xhigh thinking level it scores 61 on the Artificial Analysis Intelligence Index, third overall behind larger, slower models, and takes #2 on the Vals Index at 70.9% while leading both the Legal Research Bench and Tax Agent Bench. Pricing is $3 per million input tokens, $0.15 per million cached input, and $15 per million output, with a 1M-token context. It scores 70.5% on Terminal-Bench Science, 84.0% on RiemannBench, 71.3% on HLE-Diamond, and 1336 on Arena's Agent Arena Index.
+[DeepMind](https://deepmind.google/blog/introducing-gemini-4-neon/)
+
+### Gemini 4 Live Cuts Voice Latency to 0.39 Seconds and Ships 2,000+ Preset Voices
+Gemini 4 Live drops initial audio latency to 0.39 seconds, from over a second on Gemini 3.8 Live, and lifts Tau Voice v2 from 65.1% to 79.6%. Developers can now pick thinking levels per turn, so simple exchanges stay fast while multi-step tool calls get more reasoning; the model acknowledges the user immediately and works in parallel. Gemini 4 Live Translate nearly halves start time, cutting the wait from over three seconds to under two across 70+ languages, with automatic echo reduction. Both add 2,000+ production voices, and both ship on Google's intelligent eyewear on December 10.
+[DeepMind](https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/)
+
+### Alibaba Ships Qwen 4 as a 35B-A3B Apache-2.0 Model With a 1M-Token Window
+Qwen4-35B-A3B is a natively multimodal mixture-of-experts model with 256 routed experts, roughly 35B main parameters, 3.8B active per token, and a 20.5B per-layer n-gram embedding table for about 56B total. It takes text, image and video input across a 1M-token context under Apache-2.0. On one H200 running vLLM it generates about 330 tokens per second on a single request at 90ms to first token, and sustains 2,660 output tokens per second across 64 concurrent requests. MTP speculative decoding with three draft tokens added 22% on an Apple M5. Q4_K_M, Q6_K and Q8_0 GGUFs shipped day one.
+[Hugging Face](https://huggingface.co/blog/qwen4)
+
+### Ai2's Molmo 3 Beats Gemini 4 Argon and GPT-6 Astra on Point-to-Depth Prediction
+Ai2 released Molmo 3 in 4B and 8B sizes with open weights, training data and code. The family adds scene geometry, 3D grounding and embodied reasoning on top of Molmo 2's image and video understanding, predicting distance to objects, surface orientation, and the same point across camera views even when occluded. It outperforms Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal, and leads evaluated open models on 2D and 3D multi-view pointing. Training drew on 22.32 million examples and 11 new datasets; accepted surface-normal labels sit within 0.79° median error of laser scans.
+[Hugging Face](https://huggingface.co/blog/allenai/molmo3)
+
+### Tencent's Hy4 Solved 52 of 140 Open Math Problems and Published Every Failed Attempt
+Tencent Hy set 140 explicitly posed, unsolved problems across geometry, analysis, algebra, number theory, combinatorics, graph theory and theory of computing, then ran Hy4 against them. It solved 52; the open-sourced HyProver multi-agent system added 13 more. On a 65-year-old question posed by Hammer in 1961 about how many X-rays determine a convex body, Hy4 failed honestly seven times out of eight and produced a complete proof on the last run. Tencent released all raw chain-of-thought trajectories, including failures. GPT-6.1 Sol led pass@1 at $1.55 per run.
+[Tencent Hy](https://hy.tencent.ai/research/hymath?langVersion=en)
+
+## Hidden Gems
+### aoci-spec/aoci-code - a Git-versioned map of your codebase that agents read before touching it
+Aoci builds a persistent, version-controlled index of an entire codebase and database schema, then serves it to coding agents over a local-first MCP server and CLI written in Go. The pitch is governed context rather than retrieval guesswork: Claude Code, Codex, Cursor and opencode all read the same repository map before making changes, which should cut the rediscovery tax on every session. At 3,237 stars in four months it is running at roughly 814 stars per month, with a push two days ago. The database schema coverage is the differentiator for backend work.
+[GitHub](https://github.com/aoci-spec/aoci-code)
+
+### vercel-labs/open-agents - Vercel's open template for building cloud agents
+Vercel Labs published a template for cloud agents, the kind that run in the background rather than blocking a chat window. It is deliberately a starting point rather than a framework: the repo ships the scaffolding for spinning up agents that operate away from the user's machine, which is the architecture most teams now want for long-running coding and ops jobs. Traction is strong for an eleven-month-old template at 5,929 stars, or about 522 per month, with a push five days ago. Worth reading before you write your own orchestration layer.
+[GitHub](https://github.com/vercel-labs/open-agents)
+
+### tambo-ai/tambo - generative UI SDK for React
+Tambo is a React SDK for generative UI: instead of streaming plain text into a chat bubble, the model selects and renders interface components. That makes it a practical bridge between agent output and product UI, and it targets teams already building assistant-style features who do not want to hand-roll a component registry and tool schema layer. It has been around nearly 30 months and sits at 11,224 stars, still adding roughly 378 stars per month, with a push yesterday. A mature, focused pick rather than a hype repo.
+[GitHub](https://github.com/tambo-ai/tambo)
+
+### JetBrains/koog - a JVM agent framework for backend, Android and iOS
+Koog is JetBrains' JVM framework for building AI agents in Java and Kotlin, pitched at predictable, fault-tolerant, enterprise-grade workflows rather than demos. The interesting part is reach: the same agent code is meant to run in backend services, on Android and iOS, in plain JVM environments, and even in-browser. That is a genuine gap, since most agent frameworks assume Python or TypeScript and leave Kotlin shops stitching together HTTP clients. 4,684 stars over 19 months works out to about 244 per month, with commits landing yesterday. Topics include agentframework and agentic-ai.
+[GitHub](https://github.com/JetBrains/koog)
+
+### bytebase/dbhub - token-conscious MCP server for seven databases
+Dbhub is a database MCP server built around token economy, which matters because schema dumps are one of the fastest ways to burn a context window. It connects agents to Postgres, MySQL, SQL Server, Oracle, MariaDB, SQLite and ClickHouse, and its Claude-oriented topics suggest the primary audience is coding agents that need to inspect live data without flooding the prompt. The project is 21 months old with 4,079 stars, about 195 per month, and a push five days ago. Useful if your agent keeps choking on large production schemas.
+[GitHub](https://github.com/bytebase/dbhub)
+
+### kagent-dev/kagent - cloud-native agent runtime aimed at Kubernetes
+Kagent is a cloud-native agentic AI project with CNCF and devops topics, which tells you where it sits: agents as workloads inside a cluster, not as scripts on a laptop. It leans on MCP for tool access, so the same agent can reach services through a standard interface instead of bespoke integrations. For platform teams already running Kubernetes, that is a much shorter path to production than bolting an orchestrator onto CI. It has 4,648 stars across 22.5 months, roughly 207 per month, with a push two days ago.
+[GitHub](https://github.com/kagent-dev/kagent)
+
+## Under-the-Radar Finds
+### AtomicBot-ai/atomic-agent - a local-first agent running open-weight models on llama.cpp
+Atomic Agent runs open-weight models on your own machine through llama.cpp and drives a CLI plus browser automation from there. The GBNF topic is the tell: grammar-constrained decoding means tool calls and structured output come out in a shape the runtime can actually parse, which is the usual failure mode for small local models pretending to be agents. It is 7.6 months old with 3,622 stars, about 479 per month, and it was pushed today. No cloud dependency in the loop.
+[GitHub](https://github.com/AtomicBot-ai/atomic-agent)
+
+### ix-infrastructure/Ix - system intelligence for codebases, built for humans and AI
+Ix promises to explain any codebase instantly, positioning itself as system intelligence rather than another search box. It carries ai-memory, claude-code, cli and code-analysis topics, so the intended use is an agent asking structural questions about a repository and getting an answer grounded in the code rather than in embeddings alone. Nine months old, 1,353 stars, roughly 148 per month, pushed today. The low star count relative to the ambition is exactly why it belongs here.
+[GitHub](https://github.com/ix-infrastructure/Ix)
+
+### CodeBendKit/codeseek - Rust CLI that builds call graphs and hybrid search indexes
+Codeseek is a Rust-powered code intelligence CLI for AI coding agents, indexing seven languages with call graphs plus hybrid retrieval: dense vectors, sparse BM25, reciprocal rank fusion and a reranker. It ships as native MCP tools for Claude Code and Codex CLI, so the agent queries structure and semantics through one interface. Six months old, 765 stars, about 125 stars per month, last push 21 days ago. Small, but the BM25 plus RRF plus reranker stack is more retrieval engineering than most tools of this size attempt.
+[GitHub](https://github.com/CodeBendKit/codeseek)
+
+### openqa-cn/codexqa - eleven local-first Agent Skills for review, defects and test generation
+Codexqa packages eleven agent skills aimed at QA work: change impact analysis, AI code review, defect scanning, testcase generation, browser replay and root-cause analysis. Everything runs local-first and targets Cursor, Claude Code, Codex and OpenClaw, so it slots into existing agent setups instead of demanding a new platform. At 343 stars in 3.1 months, roughly 112 per month, with a push five days ago, it is early. The change-impact skill is the one worth stealing if you only adopt one.
+[GitHub](https://github.com/openqa-cn/codexqa)
+
+## Fun Tech
+### A Zürich Law Firm's Window Hid an 11-Year-Old Latin Cryptogram
+Six panels of symbols sit above the Höschgasse tram stop in Zürich, inside a Walder Wyss office, and nobody had written them up in eleven years. Doğa Tekin transcribed them, found 22 unique symbols, guessed the panels were 3D cutouts meant to be read from inside, and attacked the substitution cipher with quadgram scoring built from Wikipedia text. German attempts produced almost-words with Latin endings; Latin converged. The colophon revealed Ovid's Metamorphoses, Book One, the four ages of the world, artist Urs Beat Roth, and a piece titled Jali. The vertical bars mark verse endings.
+[Write-up](https://www.dogatekin.com/blog/zurich-cryptogram/) | [HN](https://news.ycombinator.com/item?id=50785014)
+
+### One Blogger Reviewed 43 Coconut Waters and Found the Unpasteurized Ones Win
+Nate Wooding discovered pink coconut water at Trader Joe's at 26, then built a spreadsheet and a public review site. He has now scored 40+ waters from 30 brands. The split is stark: ten unpasteurized bottles cluster between 6.9 and 8.1 and average 7.6, while 33 pasteurized ones spread from 2.4 to 7.3 and average 4.7. The reason is processing. Harmless Harvest introduced high-pressure-processed raw coconut water in 2011, and heat pasteurization flattens the aromatic compounds the way it does in orange juice. Top three: Harmless Harvest, Nana's Farms, Kirkland.
+[Blog](https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html) | [HN](https://news.ycombinator.com/item?id=50716851)
+
+### ecdlp.live Turns Elliptic Curve Breaking Into a Daily Speedrun
+Ecdlp.live is a live canary and leaderboard for discrete-log work, laddered from a 36-bit browser warm-up at 2^18 operations to secp256k1 and P-256 at roughly 2^128. In between sit daily sprints at 52 and 64 bits, legacy stepping stones at secp112r1, P-160 and P-192, and a P-384 canary at 2^192. Every curve lists its RFC 9380 hash-to-curve suite, whether SSWU, Elligator 2, or SSWU with a 3-isogeny. The work estimates assume Pollard's rho. The Rust CLI behind it is open source, so you can run the ladder yourself.
+[Leaderboard](https://ecdlp.live/) | [HN](https://news.ycombinator.com/item?id=50785772)
+
+### A $20 First-Gen Kindle Paperwhite Still Earns Its Keep in 2026
+The 2012 Paperwhite is officially the fifth-generation Kindle: 6-inch E Ink Pearl at 1024x768 and 212 ppi, a front light, a 1 GHz CPU, 256 MB of RAM and 2 GB of storage with about 1.25 GB usable. Issei bought one used for $20 with a case and a working battery, then jailbroke it. The unit arrived on 5.1.1, which had no available exploit, so it was updated to 5.6.1.1 for WinterBreak 2, which does not require Amazon registration. Planned uses include a Miniflux RSS reader and a Grafana display.
+[Blog](https://issei.space/blog/kindle-paperwhite-5th-gen-2026/) | [HN](https://news.ycombinator.com/item?id=50785178)
+
+### Mt. Gox Moves Its Repayment Deadline a Fourth Time, to October 2027
+The trustee asked for more time "to the extent reasonably practicable" and the court agreed, pushing the deadline to 31 October 2027, more than 13 years after withdrawals froze. About 34,387 BTC remains, roughly 24% of the 141,000 BTC held before payouts, per Arkham Intelligence estimates cited by Blockhead. The rehabilitation plan covers around 24,000 creditors and roughly $9 billion in bitcoin and bitcoin cash. Repayments began in July 2024, with more than 17,000 creditors paid that month through Bitbank, Kraken, Bitstamp and SBI VC Trade.
+[Everstrike](https://blog.everstrike.io/mt-gox-repayment-timeline/) | [HN](https://news.ycombinator.com/item?id=50784058)
+
+## Stock Watch
+### Session read
+SBIN 1122.80 (-0.36%) · NTPCGREEN 80.90 (-0.10%) · UNIONBANK 210.77 (+0.86%) · JIOFIN 215.50 (-0.46%) · GROWWGOLD 12.47 (+2.72%) · TATAGOLD 12.42 (+2.64%) · HDFCNIFBAN 65.89 (-0.39%) · ICICIB22 117.86 (-0.20%)
+Gold ETFs led by a wide margin while bank and index ETFs drifted lower; Union Bank was the only gainer in the financial names, and the two gold funds moved together.
+
+
 ## Daily Tech Digest, 2026-12-06: Anthropic and OpenAI Issue Joint Statement on Recent Advances in Cryptography
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-06.html
 # Daily Tech Digest, 2026-12-06: Anthropic and OpenAI Issue Joint Statement on Recent Advances in Cryptography
