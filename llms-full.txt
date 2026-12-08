@@ -3086,6 +3086,79 @@ GenLayer's project boilerplate for building "intelligent contracts" on their blo
 **Why it matters.** The stories today paint a picture of an industry simultaneously consolidating (Stripe buying OpenRouter at $7B+), exposing its vulnerabilities (Microsoft's 8-month Copilot patch delay), and building the tooling layer that will determine which AI agents actually ship to production (the skills explosion, orchestration frameworks, memory systems). The Samsung foundry price hikes and Fractile's $6.5B valuation remind us that the physical infrastructure — the chips and the foundries — remains the bottleneck. And the GitHub Trending data makes one thing clear: the market has moved past "build one agent" to "manage a fleet of agents." The winners will be those who own the metering, routing, memory, and orchestration layers — not just the models themselves.
 
 
+## Amazon Ergo: The 1.1T Open-Weight Model That Changes Everything About AI Access
+Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-08.html
+# Amazon Ergo: The 1.1T Open-Weight Model That Changes Everything About AI Access
+
+Amazon released Ergo, its first in-house open-weight frontier model, on December 1, 2026 at AWS re:Invent. The 1.1-trillion-parameter mixture-of-experts model runs at over 400 tokens per second on Trainium3, costs $1 per million input tokens and $3 per million output tokens on Amazon Bedrock, and delivers the best open-weight coding performance in the U.S. market. This launch marks Amazon's entry into the open-weight AI race, challenging both Chinese and U.S. closed models while introducing a new licensing structure that could reshape how companies adopt foundation models.
+
+## Amazon's first frontier model
+
+Ergo represents the first model Amazon has built internally, a product of its Frontier Model Research group. Amazon announced the release at AWS re:Invent in Las Vegas on December 1, 2026, describing Ergo as "a fast, cost-effective frontier open-weights model for software engineering and agentic workflows." The development took approximately six months, according to TechCrunch, after Amazon's SVP Peter DeSantis was put in charge of a group combining AGI, chips, and quantum computing. The chip and model teams worked out of each other's offices once a week, showing the close integration Amazon built between its infrastructure and model development.
+
+Until now, Amazon Bedrock has primarily resold models from other companies. On the proprietary side, Bedrock offers Anthropic's Claude, OpenAI's GPT models, and SpaceX's models. On the open-weight side, Amazon has relied on models from DeepSeek, MiniMax, and Z.ai. Ergo is Amazon's own entry into this competitive landscape, created by Amazon Frontier Model Research rather than assembled from third-party components.
+
+## Mixture-of-experts architecture: 1.1T total, 55B active
+
+Ergo uses a mixture-of-experts transformer architecture with 1.1 trillion total parameters and 55 billion active parameters per token. The model routes between 256 experts per layer, with eight experts active at any given step plus one shared expert. This sparse architecture enables Amazon to scale model size without proportional increases in compute and memory requirements. The approach allows Amazon to deliver frontier-scale reasoning capabilities while maintaining cost and speed advantages.
+
+The model supports a 1 million token context window with a maximum output of 128,000 tokens. Amazon trained Ergo from scratch in 11 months using large GPU clusters on AWS and post-training on a mix of accelerators that included Trainium. During pretraining, Amazon reports 96% goodput with no loss spikes, indicating a stable training process. The company estimates its base model is 19.6 times more compute-efficient than Kimi K2 Base on code tasks and 5.9 times more efficient on documents.
+
+Weights are available in three precisions through Amazon's Hugging Face organization: MXFP4 at 626 GB, MXFP8 at 1.17 TB, and BF16 at 2.22 TB. Amazon notes that SGLang and vLLM support the model from day one, making Ergo immediately deployable for self-hosted use. This availability distinguishes Ergo from many frontier models that remain closed-weight and only accessible through proprietary APIs.
+
+## Benchmark performance: better than most open models, behind top closed models
+
+Amazon claims Ergo "ranks first among U.S. open-weights models on all seven coding benchmarks" it reports and places first or second among all open-weight models compared against. These claims come primarily from Amazon's own benchmark runs rather than independent verification. On public tests, Ergo edges Opus 5.5 only on DeepSWE (74.2 vs 71.3) and AutomationBench-AA (70.0 vs 69.5), with Opus 5.5 scoring higher on most other benchmarks including Terminal-Bench Science 0.1 (67.9 vs Ergo's score) and AI SWE (85.3 vs 65.4).
+
+When comparing against other open-weight models, Ergo leads on Amazon's held-out FMR-Bench, a set of tasks from across Amazon's businesses that were kept out of training. On FMR-Bench AI SWE pass@1, Ergo scores 65.4 against 58.6 for Kimi K3.1 Pro, 51.3 for Inkling 2 Small, and 44.3 for GLM 5.3. Ergo also leads on Ultra Long Horizon (20.5 vs 13.1) and Code Quality (32.1 vs 28.1). Against China's Kimi K3.1 Pro, Ergo trails on most public benchmarks despite its claims of U.S. leadership.
+
+Amazon's own internal benchmark data shows Ergo scoring 65.4 on AI SWE compared to 58.6 for Kimi K3.1 Pro, but behind both GPT-6 Astra (80.8) and Opus 5.5 (85.3) on closed models. Amazon's actual positioning is that Ergo beats the previous generation: GPT-5.5 scores 55.3 and Opus 4.8 scores 40.8 on AI SWE, placing them well behind Ergo's 65.4.
+
+## Pricing and speed: $1 input, $3 output, 400+ tokens per second
+
+Amazon offers Ergo on Amazon Bedrock at $1 per million input tokens and $3 per million output tokens on the Global cross-Region Standard tier. The U.S. region cross-Region profile costs 10% more at $1.10 input and $3.30 output. The Standard, Flex, and Batch tiers all use the same pricing structure. The model ID is amazon.ergo-1.0 with inference profiles us.amazon.ergo-1.0 and global.amazon.ergo-1.0. Ergo runs only through US Geo and Global cross-Region inference; in-region inference is not supported. Amazon states Ergo works with standard Bedrock APIs including Responses, Chat Completions, Converse, and InvokeModel.
+
+Speed is where Ergo stands out. Amazon reports the model produces over 400 output tokens per second on Trainium3, described as "more than twice as fast as comparable models." A turbo mode running on Trainium3SR, which pairs Trainium3 with SRAM-based memory, reaches 2,200 output tokens per second, nearly five times the standard speed. Amazon's vice president of AWS chips, Ron Diamant, called this speed "insane" in an interview with TechCrunch. The turbo mode is in limited preview and has no announced pricing.
+
+Amazon says teams using Ergo on Bedrock see about 50% faster completion times at about 10% lower cost compared to Kimi K3.1 Pro. On AI SWE, Ergo averages 14.3 minutes per task and $1.41 in costs versus 21.7 minutes and $1.58 for Kimi K3.1 Pro. Amazon executives state they use Claude where performance matters most and Ergo when time and cost per task are the priority.
+
+Amazon pitches Ergo as a U.S.-made alternative to Chinese open-weight models at a time when Washington weighs restrictions on Chinese AI access. DeSantis told CNBC that customers ask whether they will have access to non-U.S. models in six months or a year, framing Ergo as a frontier-leading model for most workloads. Privacy is another selling point: Amazon states Ergo has zero data retention on Bedrock, with prompts and outputs not stored and never used for training. The model runs on the AWS Nitro System with zero operator access.
+
+## License catch: $20 million revenue threshold
+
+Ergo is open-weights, not open source, under the Amazon Ergo Open-Weights License. The license is free and permits use, modification, fine-tuning, redistribution, sublicensing, and commercial sale subject to an Acceptable Use Policy. Internal use and using Ergo to power your own products are explicitly exempt from additional agreements. However, the license includes a $20 million revenue clause that could impact Model as a Service providers.
+
+If a company's group gross revenue exceeds US$20,000,000 in any 12-month period, it must sign a separate agreement with Amazon before offering Ergo to customers as a service. This restriction targets inference-as-a-service businesses that resell model access. Companies that use Ergo internally or build products on top of it do not need additional agreements, as long as they host the weights themselves. The license also bans using Ergo to reverse-engineer training data and restricts use by users under 18.
+
+Amazon's model card notes the Frontier Model Safety Framework has tested Ergo for offensive cyber capabilities, CBRN threats, loss of control, and harmful manipulation. Amazon has not yet published a Frontier Model Safety Report, though it has been working with outside firms to assess these risks. This testing framework mirrors what Amazon has implemented for its proprietary models, but it is less transparent than the detailed safety reports from companies like Anthropic.
+
+## Deployment reality: what can and cannot do
+
+Ergo has specific limitations that constrain its immediate utility. The model accepts only text input and produces only text output, with no multimodal capabilities in this release. It cannot read images, screenshots, or diagrams. Amazon tested Ergo for offensive cyber capabilities, CBRN threats, loss of control, and harmful manipulation through its Frontier Model Safety Framework, but the company has not yet published a Frontier Model Safety Report. This lack of transparency concerns some developers who want to understand safety evaluations before deploying models at scale.
+
+Amazon does not support in-region inference on Bedrock, requiring all traffic to go through US Geo or Global cross-Region endpoints. This limitation affects customers in Europe, Asia, and other regions who want low-latency deployment. While Amazon offers infrastructure in multiple regions worldwide, Ergo's routing requirements create regional performance trade-offs.
+
+The practical deployment question is whether the benefits of open weights and competitive pricing outweigh these limitations. For organizations building in-house systems with strict data requirements, the ability to self-host Ergo while maintaining competitive performance and pricing is significant. For companies that prioritize multimodal capabilities or require low-latency regional inference, the restrictions may limit Ergo's attractiveness compared to alternatives like Claude or GPT that offer broader feature sets.
+
+## The broader shift to open weights
+
+Ergo's launch fits into a broader industry trend toward open-weight models. Amazon joins NVIDIA, which released Nemotron 4 open-weight models on the same day, as the major cloud providers increase their investment in open models. This trend reflects several drivers: regulatory uncertainty around foreign AI models, customer demand for vendor diversification, and the growing maturity of open-weight ecosystems like Hugging Face. Companies want alternatives to Chinese and U.S. closed models, and open weights provide a middle path that avoids vendor lock-in while maintaining proprietary capabilities.
+
+The licensing structure Amazon introduced with Ergo sets a precedent for how open-weight releases might evolve. The $20 million revenue threshold creates a two-tier ecosystem where smaller providers can freely use open weights while large Model as a Service providers must negotiate commercial terms. This structure could discourage competition from open-weight inference startups while preserving access for internal tools and embedded applications.
+
+The industry is also moving toward model governance frameworks that address the unique risks of open weights. Unlike closed models where the provider controls access, open-weight deployments require organizations to implement their own safety, accuracy, and security controls. The Frontier Model Safety Framework that Amazon used for Ergo testing is a starting point, but most companies will need to build additional guardrails for production deployments.
+
+## What this means for developers and enterprises
+
+For developers, Ergo's open availability and competitive benchmarks make it an attractive option for coding agents and software engineering workloads. The high inference speed on Trainium3 enables low-latency applications that were previously impractical with larger models. The self-hosted option through Hugging Face provides flexibility for organizations with strict data residency requirements or security constraints.
+
+For enterprises, Ergo offers a path to build on open-weight infrastructure without sacrificing the performance needed for production workloads. Companies can experiment with self-hosted deployment while maintaining clear performance targets and cost expectations through Amazon's Bedrock service. The zero data retention promise on Bedrock addresses privacy concerns for regulated industries.
+
+The key decision point is whether organizations prioritize open weights for data sovereignty and vendor independence, or closed models for performance and feature richness. Ergo bridges this gap by offering competitive performance and pricing while maintaining Amazon's control over the underlying weights and safety standards. The $20 million revenue threshold and licensing restrictions limit how Ergo can be redistributed as a service, but leave ample room for internal use and product integration.
+
+As Amazon's first frontier model, Ergo establishes a template for how Amazon will build and release future models. The mixture-of-experts architecture, training efficiency, and competitive pricing all suggest a deliberate strategy to capture the growing market for open-weight AI. Whether Amazon can maintain this momentum against both closed and open competitors will depend on how quickly it follows up with larger models and expanded capabilities.
+
+
 ## Exchange OWA Zero-Day CVE-2026-145693: The May Mitigation Returned, and Patched Servers May Be Skipping It
 Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-07.html
 # Exchange OWA Zero-Day CVE-2026-145693: The May Mitigation Returned, and Patched Servers May Be Skipping It
