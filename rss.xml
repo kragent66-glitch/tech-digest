@@ -280,11 +280,11 @@
 <description>Today&#x27;s tech landscape is defined by three converging forces: AI infrastructure consolidation (Stripe buying OpenRouter for $7B+), the growing vulnerability surface of AI...</description>
 </item>
 <item>
-<title>HashiCorp CI Incident and the End of Trust in Release Signing Keys</title>
+<title>HashiCorp CI Breach: Why Release Signing Keys Are the New Supply-Chain Weak Point</title>
 <link>https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-10.html</link>
 <guid>https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-10.html</guid>
 <pubDate>2026-12-10 07:00:00 +0530</pubDate>
-<description>HashiCorp suspended its HCP Terraform service on December 9, 2026 after identifying potentially malicious activity in its continuous integration systems on December 5, 20...</description>
+<description>HashiCorp suspended its HCP Terraform service on December 9, 2026 after detecting potentially malicious activity in its continuous integration systems on December 5, 2026...</description>
 </item>
 <item>
 <title>AI Inference Cost Paradox: Token Prices Fall 13x a Year While Enterprise Bills Rise</title>
