@@ -1,5 +1,104 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-12-14: AI Agent Cracks HDMI's HDCP 2.x Copy Protection, Pulling 12 Keys From 303 Monitor Models
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-14.html
+# Daily Tech Digest, 2026-12-14: AI Agent Cracks HDMI's HDCP 2.x Copy Protection, Pulling 12 Keys From 303 Monitor Models
+
+Today's edition carries 21 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: AI Agent Cracks HDMI's HDCP 2.x Copy Protection, Pulling 12 Keys From 303 Monitor Models. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+
+### AI Agent Cracks HDMI's HDCP 2.x Copy Protection, Pulling 12 Keys From 303 Monitor Models
+Vector 35 researcher Xusheng Li used an AI agent to analyze 814 public monitor firmware images across 303 models from Samsung, LG, Asus and Gigabyte, recovering 12 HDCP 2.x private keys. The agent rooted a used OnePlus 7 Pro in roughly 5.5 hours to brute-force the shared 16-byte LC128 secret, later found in 627 firmware files, then spent over 24 hours writing an HDCP receiver for an AMD/Xilinx ZCU104 FPGA board. All 12 keys passed verification and decrypted protected 4K Netflix streams in Safari. Licensing body DCP now faces a dilemma: revoking the keys could break 4K playback on up to 303 retail monitors.
+[Source](https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/) | [Discussion](https://news.ycombinator.com/item?id=50869724)
+
+### LLMs Now Generate a Public Internet's Worth of Text Every 15 Days, Research Estimates
+SID Research estimates that by December 2026 LLMs will have produced roughly 1.7x as many output tokens as humans have written across all digital sources. Global token volume for 2026 lands between 200 and 230 quadrillion, about 6.5% of it output tokens, or roughly 15 quadrillion. The entire accumulated stock of human digital text is about 8.7 quadrillion tokens, with only 0.6 quadrillion on the indexed public web. China may account for two-thirds of global volume. At current growth the 15-day interval could fall to one or two days by 2028.
+[Source](https://www.sid.ai/research/llm-output-vs-human-text) | [Discussion](https://news.ycombinator.com/item?id=50879862)
+
+### Google Ships Nano Banana 3 With Editable Layers, 8K Upscaling and Transparent Backgrounds
+Google DeepMind launched Nano Banana 3, its most precise image model, rolling out in the Gemini app, Google AI Studio, the Gemini API, Google Flow, Adobe and Figma. The model isolates objects, splits images into editable layers, recolors assets to exact hex codes and exports clean logos on transparent backgrounds. It can swap a poster headline without breaking the layout. It also improves subject consistency across multi-turn prompts and supports upscaling up to 8K. Google says the release directly addresses a year of user feedback asking for finer control, and availability varies by product.
+[Source](https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/)
+
+### NVIDIA Open-Sources 72 Nemotron Training Datasets, the Only Open Family Releasing Data
+NVIDIA published the training data behind its Nemotron 3 and 3.5 models, with 72 Hugging Face datasets now public across seven models. Nemotron 3 Nano, 3 Super, 3 Ultra and 3.5 Super VL each score 83 out of 100 on the Artificial Analysis Openness Index, and Mozilla's September 2026 review of 16 open releases found Nemotron the only family publishing any training data. Pretraining mixes ran to about 25 trillion tokens for Nano and Super and 20 trillion for Ultra, with Nemotron-CC web text alone contributing 9.1 trillion. NVIDIA plans $26 billion over five years.
+[Source](https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models)
+
+### AlphaFold Kinome Releases 150 Million Kinase Signalling Predictions Across Six Species
+Google DeepMind introduced AlphaFold Kinome, a molecular-biology model built on AlphaFold 3 that predicts how kinases switch proteins on and off to coordinate cellular decisions. Working with EMBL's European Bioinformatics Institute, it is releasing more than 150 million kinase signalling predictions across six species - humans and five model organisms - in the AlphaFold Database, plus an AlphaFold Kinome Science Skill for Google Antigravity. Kinases attach phosphate tags to target proteins, and confirming which kinase modifies a given protein normally demands a slow, complex wet-lab assay. The model offers a faster, approximate route into disease-relevant signalling.
+[Source](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
+
+## Hidden Gems
+
+### rzru/nightingale - ML Karaoke App That Scores Your Singing
+Nightingale is a machine-learning karaoke application built around Demucs source separation that listens to you sing and scores the performance. Its topics tag it as both a karaoke application and a karaoke game. At 1,588 stars after nine months it is adding roughly 176 stars a month, with a push six days ago - strong velocity for a hobby-scale desktop app. The interesting part is bundling Demucs separation and scoring into one consumer app instead of asking singers to stitch several tools together. It suits anyone who wants karaoke night to grade them without a subscription.
+[GitHub](https://github.com/rzru/nightingale)
+
+### vanloctech/youwee - A yt-dlp GUI for 1,800+ Sites With AI Summaries
+Youwee wraps yt-dlp in a cross-platform desktop interface that handles downloads from YouTube, TikTok, Instagram and more than 1,800 other sites, then adds AI video summaries and ffmpeg post-processing. Its topics include ai-agents and ffmpeg-agent alongside the usual downloader tags. At 1,716 stars in under 11 months it is adding about 158 stars monthly, with a push seven days ago. It is aimed at people who want yt-dlp's reach without memorising flags, plus a summary they can read before committing to a long download.
+[GitHub](https://github.com/vanloctech/youwee)
+
+### lmnr-ai/lmnr - Open-Source Observability Built for AI Agents
+Laminar is an open-source observability platform purpose-built for AI agents, from the YC S24 batch. Its topics cover agent observability, aiops and general agent tooling, positioning it against generic APM tools that were not designed for multi-step, tool-calling workloads. At 3,571 stars over 27.5 months it adds about 130 stars a month, with a commit one day ago. It is for teams running agents in production that need traces across model calls, tool use and retries in one place rather than stitching logs from several services together.
+[GitHub](https://github.com/lmnr-ai/lmnr)
+
+### trpc-group/trpc-agent-go - A Go Framework for Production Agent Systems
+The trpc-group Go framework targets production agent systems, bundling graph workflows, tools, memory, A2A, AG-UI, MCP, evaluation and observability into one stack. The topic list reads like a checklist of the protocols teams currently wire together by hand - a2a-protocol, ag-ui, agent-framework - which makes a single maintained Go implementation notable. At 1,966 stars across 19 months it adds roughly 103 stars monthly, and it was pushed today. It suits backend teams that want agents running in Go beside existing services instead of standing up a separate Python stack.
+[GitHub](https://github.com/trpc-group/trpc-agent-go)
+
+### turboderp-org/exllamav3 - Faster Local LLM Inference on Consumer GPUs
+ExLlamaV3 is turboderp's optimized quantization and inference library for running large language models locally on modern consumer-class GPUs, with topics covering llm-inference and llm-tools. It targets consumer hardware rather than datacenter accelerators. At 1,994 stars over 20 months it adds about 98 stars a month, with a commit one day ago. It is for people running open-weight models on a single gaming GPU who care more about tokens per second and whether the model fits in VRAM than about a polished chat interface.
+[GitHub](https://github.com/turboderp-org/exllamav3)
+
+### theopenco/llmgateway - One API to Route and Meter Across LLM Providers
+LLM Gateway routes, manages and analyzes LLM requests across multiple providers behind a unified API, with topics covering ai-gateway, analytics, anthropic and api-key-management. That combination points at the operational layer teams end up rebuilding: provider fallback, spend tracking and key handling in one place. At 1,781 stars over 20 months it adds roughly 89 stars monthly, and it was pushed today. It is for teams that call several model vendors and want one endpoint and one dashboard instead of a pile of per-provider SDKs, quotas and invoices.
+[GitHub](https://github.com/theopenco/llmgateway)
+
+## Under-the-Radar Finds
+
+### ctxrs/ctx - "Git Blame for Agent Sessions" Gives Coding Agents Recall
+ctx gives coding agents instant recall by searching the session history already sitting on your machine, pitched as "git blame, but for agent sessions." Rather than re-prompting context from scratch, an agent can look up what happened in earlier runs and why a change was made. At 1,220 stars after 9.7 months it adds about 126 stars a month, with a push one day ago. Topics place it in the agent-skills and agentic-workflow space. It is for developers running long agent sessions who keep losing the thread between them.
+[GitHub](https://github.com/ctxrs/ctx)
+
+### localgpt-app/localgpt - Turn Documents Into Walkable 3D Worlds in Rust
+LocalGPT turns documents, songs and screenplays into walkable 3D worlds that you and your coding agents edit together. It is a Rust desktop app built on the Bevy engine and the Open World Format, with topics spanning agent, ai and world. At 1,136 stars over 10.4 months it adds roughly 109 stars a month, with a commit one day ago. The appeal is a local, file-based world you can inspect and modify rather than a hosted scene builder locked behind an account, and agents can edit it alongside you.
+[GitHub](https://github.com/localgpt-app/localgpt)
+
+### scanaislop/aislop - Deterministic Linter for AI-Generated Code Slop
+Aislop is an open-source code-quality scanner aimed at AI-assisted development, catching dead code, unsafe casts, swallowed errors and duplication either locally or in CI. Its selling point is that the rules are deterministic and no LLM runs at runtime, so results are reproducible and cheap. At 820 stars after 9.3 months it adds about 88 stars a month, and it was pushed today. It is for teams whose agents generate plenty of plausible-looking code and who want a fast, non-model check before a human reviews the diff.
+[GitHub](https://github.com/scanaislop/aislop)
+
+### secureagentics/Adrian-OSS - Runtime Guard That Stops Agents Before They Act
+Adrian-OSS is an open-source runtime security tool for AI agents that monitors and controls them, catching malicious tool use, prompt injection and policy drift in real time before the agent acts. The aarm and agentic-security topics put it in the emerging agent-runtime-protection category rather than static scanning. At 609 stars after 7.1 months it adds roughly 85 stars a month, though its last push was 14 days ago. It is for teams deploying agents with real tool access that want an inline check between intent and execution.
+[GitHub](https://github.com/secureagentics/Adrian-OSS)
+
+## Fun Tech
+
+### A $39 Android App Uses Wi-Fi and Bluetooth to Spot Unmarked Police Cars
+SØPHIA is a $39 one-time Android app, for Android 8 or newer, that scans the Wi-Fi and Bluetooth radios your phone already has, matching nearby signals against known identifiers and flagging supported equipment on a watchlist. The developer calls it a "wireless awareness tool" and stresses that a match is context, not proof of ownership. The pitch: an unmarked police car still broadcasts like a rolling IT closet of routers, body cams and telematics. It exports observations as CSV or JSON and has no iOS version. Free alternatives like RF Sentinel exist.
+[Source](https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth) | [Discussion](https://news.ycombinator.com/item?id=50839932)
+
+### He Built a 144 km² Open-World Game of His Hometown by Talking to an Echo Dot
+Bartosz Kotrys turned Kudowa-Zdrój, his spa hometown on the Polish-Czech border, into a 144 km² open-world game in three weeks, spending about $100 on Codex against Meta's $80 billion metaverse. He refurbished a 10-year-old Echo Dot; saying "Alexa, open Jarvis" fires a signed request through a Cloudflare Tunnel to a Mac Studio running OpenClaw and a Codex subscription, with VoxCPM2 generating spoken replies locally. Players can paraglide over the spa park or fly a sailplane to a Czech airfield. His daughters can walk to their grandparents' house.
+[Source](https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/) | [Discussion](https://news.ycombinator.com/item?id=50876644)
+
+### Gravity Linux Brings Vulkan 1.4 and AAA Gaming to M4 Macs
+Gravity Linux, a Fedora remix for Apple Silicon, shipped an alpha release supporting all M4-class Macs and the MacBook Neo, with Vulkan 1.4 plus D3D12 translation, USB-C external monitors, an overhauled audio stack, a GUI installer and a choice of KDE, GNOME or Sway. In testing, Elden Ring runs around 40 - 45fps at 1080p on an M4 Mac mini, and Skyrim runs on the 8GB MacBook Neo. M5 reverse engineering is complete, with an alpha for the M5 MacBook Air imminent. The fingerprint reader still does not work.
+[Source](https://gravitylinux.org/blog/m4-release/) | [Discussion](https://news.ycombinator.com/item?id=50880229)
+
+### KAUST's "Anti-B" Fabric Cools Skin 12.3°C Below Cotton and Fights Bacteria
+Researchers at KAUST published "Anti-B" in Microsystems & Nanoengineering, an all-polymer photonic textile combining biomass-derived chitosan with polyoxymethylene through hydrogen bonding. In outdoor tests it kept simulated skin up to 12.3°C cooler than cotton and 6.2°C cooler than conventional protective fabric, and a T-shirt panel ran 5.1°C cooler than commercial cooling fabric. It cut bacterial growth up to 7.6 times across four strains including E. coli and Staphylococcus aureus, and showed no significant reflectance decline after 60 rooftop days. It is made in meter-scale sheets by roll-to-roll electrospinning.
+[Source](https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat) | [Discussion](https://news.ycombinator.com/item?id=50875205)
+
+### White Christmases Are Vanishing, and the Data Goes Back to 1951
+Adrian Krebs charted white-Christmas frequency across 28 US metro areas and 22 large German, Austrian and Swiss cities since 1951, using NOAA, MeteoSwiss, DWD and GeoSphere Austria records. The long-run trend is down: in 2025 only 4% of US cities and 5% of European cities had an inch of snow on the ground on Christmas morning. The 2010 spike stands out at 82% in Europe, coinciding with Germany's coldest December since 1969 and its last nationwide white Christmas; a year later just one European city qualified. The maps use Copernicus ERA5 estimates adjusted with 5,861 stations.
+[Source](https://www.adriankrebs.ch/blog/white-christmas/) | [Discussion](https://news.ycombinator.com/item?id=50874752)
+
+## Stock Watch
+### Session read
+Seven of eight holdings slipped, led by Union Bank at 3.91% down and SBI at 1.56% down; Jio Financial was the lone gainer, up 0.18%. Gold ETFs and both bank indices drifted lower in a risk-off session for this financials-heavy book.
+
+
 ## Daily Tech Digest, 2026-12-13: OpenAI Ships GPT-6.3 Astra, Achieves Top FrontierMath Score in New Release
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-13.html
 # Daily Tech Digest, 2026-12-13: OpenAI Ships GPT-6.3 Astra, Achieves Top FrontierMath Score in New Release
