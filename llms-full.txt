@@ -4098,6 +4098,79 @@ GenLayer's project boilerplate for building "intelligent contracts" on their blo
 **Why it matters.** The stories today paint a picture of an industry simultaneously consolidating (Stripe buying OpenRouter at $7B+), exposing its vulnerabilities (Microsoft's 8-month Copilot patch delay), and building the tooling layer that will determine which AI agents actually ship to production (the skills explosion, orchestration frameworks, memory systems). The Samsung foundry price hikes and Fractile's $6.5B valuation remind us that the physical infrastructure — the chips and the foundries — remains the bottleneck. And the GitHub Trending data makes one thing clear: the market has moved past "build one agent" to "manage a fleet of agents." The winners will be those who own the metering, routing, memory, and orchestration layers — not just the models themselves.
 
 
+## Hugging Face SmolSwarm: Self-Distillation Makes 4 Collaborative Agents Beat 16 Untrained Ones on Math
+Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-19.html
+# Hugging Face SmolSwarm: Self-Distillation Makes 4 Collaborative Agents Beat 16 Untrained Ones on Math
+
+Hugging Face researchers introduced SmolSwarm, a self-distillation recipe that transforms Qwen3.5-9B into collaborative teammates. After fine-tuning the model on its own successful multi-agent trajectories, teams of four SmolSwarm-9B agents achieve 76% accuracy on AoPS math problems—matching teams of sixteen untrained Qwen3.5-9B agents while using 4.7 times fewer output tokens. The approach shows that coordination quality beats raw swarm size and demonstrates how self-distillation can improve inference-time scaling for multi-agent systems.
+
+## Why SmolSwarm Matters
+
+Multi-agent systems solve complex problems faster by letting multiple agents explore different approaches in parallel. In practice, however, swarm token consumption can quickly explode. Hugging Face's earlier PyBot experiment with 1,000 agents consumed nearly half a trillion tokens to build a pure Python chatbot that rivaled SmolLM-360M on everyday conversations. This raises a fundamental question: how much of what we achieve by scaling agent count could we achieve instead by training agents to collaborate more effectively?
+
+SmolSwarm addresses this question by showing that a simple self-distillation recipe can turn open models into effective teammates. After training, a small team of agents reaches accuracy comparable to a much larger swarm while consuming substantially fewer tokens. The result is a practical pathway to more cost-efficient multi-agent systems without changing model families or architectures.
+
+## How SmolSwarm Works
+
+SmolSwarm trains agents to collaborate through self-distillation on their own successful trajectories. The approach uses Legion, Hugging Face's swarm execution framework, to run multiple copies of Qwen3.5-9B as a team. Each agent receives the same problem, a sandboxed Python environment, and access to a shared message board where they can post plans, partial results, and code checks. No hierarchy or predefined division of labor exists—agents decide for themselves how to approach the problem, what to share with teammates, and whether to revise their answers.
+
+Agents are prompted to act like a study group: they should share intermediate results, cross-check each other's work, and resolve disagreements before submitting their final answers. In initial experiments with prompting alone, over half of all teams had no agent post a single message. Training on successful collaborative trajectories solved this problem by teaching agents to communicate and build on each other's discoveries.
+
+The self-distillation process collects 4,119 filtered agent transcripts across 4,703 competition math problems. Each transcript records a successful collaboration where all agents participated meaningfully. These trajectories serve as training data for fine-tuning the base model using supervised fine-tuning with TRL. No stronger teacher model or human demonstrations are required—the model learns from its own successful teamwork.
+
+## Key Results
+
+SmolSwarm's core finding is that self-distillation makes smaller swarms dramatically more token-efficient. On the AoPS Bench, teams of four post-trained agents achieve 76% accuracy compared to 67.7% for four base-model agents. Meanwhile, sixteen base-model agents reach 74.6% accuracy on the same benchmark. The trained team matches the larger untrained team while using about one quarter of the output tokens.
+
+The benefits scale with swarm size. Despite training exclusively on teams of four, SmolSwarm agents perform well in teams of eight and sixteen. On the hardest AoPS problems, the accuracy gap between trained and base models grows to 11.2 percentage points—suggesting that self-distillation makes agents more capable at tackling difficult tasks.
+
+Collaboration also improves the accuracy-latency trade-off. Four collaborating agents outperform a single agent given the same token budget while achieving more than a 2.4x speedup in derived latency on both AoPS Bench and SmallMath benchmarks.
+
+A surprising finding challenges the assumption that fine-tuning a model makes it better at everything. Hugging Face trained a second model, Solo-SFT, using the same training recipe but on individual solutions instead of collaborative trajectories. Solo-SFT improved solo accuracy from 50.5% to 54.2%, but its team performance fell from 69.8% to 60.6%. Nearly 80% of Solo-SFT agents never posted a message, and over half of all teams completed tasks without exchanging a single message.
+
+In contrast, SmolSwarm agents remain engaged: silent agents drop from 37.2% of base-model agents to 14.8%, and silent teams fall from 11.0% to 5.3%. Messages per team increase from 6.2 to 8.8, and coordination share rises meaningfully—showing that the model learned to communicate effectively rather than simply solving problems faster in isolation.
+
+## Benchmarks and Architectural Choices
+
+SmolSwarm evaluates on two math benchmarks to test both performance on training distribution and generalization beyond it. AoPS Bench consists of 400 held-out competition math problems from the Art of Problem Solving subset of Nemotron-SFT-Math-v4. SmallMath contains 600 problems from MathArena across six difficulty levels.
+
+The base Qwen3.5-9B model serves as the foundation. It's a 9B-parameter dense model with a 262K context window, supporting text, image, and video understanding. Independent benchmarks place Qwen3.5-9B around 72.3% on MMLU and 78.5% on GSM8K, positioning it among the strongest sub-10B open models on reasoning tasks.
+
+SmolSwarm-9B matches the base model's individual accuracy on math while improving collective performance. The training process uses three epochs of supervised fine-tuning with a global batch size of 32 and a maximum sequence length of 131,072 tokens. Training runs on H200 GPUs with FlashAttention 4 and FSDP2 for parameter and activation sharding.
+
+The open-source release includes SmolSwarm-9B model weights, training datasets (including curated trajectories from the FineSwarms-Math collection), full training and evaluation code, and a Pi Swarm extension for running swarms directly from the terminal. All code is licensed under Apache 2.0.
+
+## What Comes Next: RL-Swarm
+
+Self-distillation provides a strong baseline for collaborative agents, but it has limitations. Agents are trained to participate in successful collaborations, but they don't receive explicit rewards for helping teammates succeed even after they've solved the problem themselves. Hugging Face is now exploring reinforcement learning to address this gap.
+
+Following the s³ framework, researchers initialize teams with SmolSwarm-9B and train using Group Relative Policy Optimization (GRPO). Each agent receives the same reward based on the team's average accuracy, giving them an incentive to help teammates succeed even when they've already solved the problem. Initial results show improvements in team accuracy alongside fewer silent agents and greater participation on the message board.
+
+RL-Swarm represents a shift from showing agents examples of good teamwork to directly rewarding collaborative behavior. Early experiments suggest this approach can push performance further, though scaling multi-agent RL effectively remains an open research problem.
+
+## Related Swarm Research
+
+SmolSwarm joins several other lines of work on multi-agent collaboration and edge-based inference. SWARM-LLM, a paper from Charles Sturt University, introduces a routing and collaboration layer for edge-hosted small language models with optional cloud foundation model escalation. SWARM-LLM decides whether to answer locally, collaborate with peer SLMs, or summon a cloud FM based on lightweight uncertainty estimates and safety signals. The prototype shows substantial performance gains on hard questions compared to edge-only deployment while limiting cloud usage to about one quarter of queries.
+
+Other research explores swarm-based co-distillation and mutual learning among multiple models. Methods like Deep Mutual Learning minimize bidirectional KL divergences between peer models at each iteration, while federated learning via input-output collaborative distillation eliminates parameter exchange between clients. These approaches focus on static training pipelines rather than dynamic inference-time collaboration.
+
+## Practical Takeaways for Deployers
+
+SmolSwarm demonstrates several practical lessons for organizations building multi-agent systems:
+
+- **Token efficiency matters at scale**: The 4.7x reduction in tokens per problem translates directly to lower cloud compute costs, smaller GPU requirements, and faster response times. Enterprise systems serving multiple concurrent agents can reduce daily inference costs by orders of magnitude by training coordination rather than simply adding more agents.
+
+- **Communication patterns are trainable**: Fine-tuning on individual solutions makes agents worse teammates. Training on collaborative trajectories teaches them to communicate effectively and build on each other's discoveries. Prompting alone is insufficient—the behaviors emerge from exposure to successful teamwork.
+
+- **Swarm size isn't the only lever**: The benefits of self-distillation persist as teams scale from four to sixteen agents. Instead of brute-forcing accuracy by adding agents, teams can invest in coordination quality and see gains at multiple sizes.
+
+- **Hardware choice affects training costs**: SmolSwarm's FSDP2 training configuration requires about 36GB of memory per GPU and runs three epochs in 2–3 hours on eight H200s. This design scales to larger swarms but requires significant GPU resources, making the recipe most practical for organizations with access to modern compute.
+
+SmolSwarm opens a new direction for multi-agent systems research focused on inference-time collaboration rather than post-training distillation. By teaching models to work together, researchers can reduce the massive token costs that have limited swarm adoption in production environments. As multi-agent architectures become more common, self-distillation recipes like SmolSwarm will likely become standard components of agent training pipelines.
+
+[SmolSwarm Blog](https://huggingface.co/blog/smolswarm) | [SmolSwarm GitHub](https://github.com/huggingface/smol-swarm) | [SmolSwarm-9B Model](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B) | [Legion Framework](https://github.com/huggingface/legion) | [SWARM-LLM Paper](https://huggingface.co/papers/2606.14711)
+
+
 ## Rust Is Becoming the Backbone of AI Infrastructure: From Tokenizers to Agent Runtimes
 Source: https://kragent66-glitch.github.io/tech-digest/posts/deep/2026-12-18.html
 # Rust Is Becoming the Backbone of AI Infrastructure: From Tokenizers to Agent Runtimes
