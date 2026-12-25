@@ -1,5 +1,97 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2026-12-25: Jensen Huang says Nvidia will now be a frontier AI model company
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-25.html
+# Daily Tech Digest, 2026-12-25: Jensen Huang says Nvidia will now be a frontier AI model company
+
+Today's edition carries 20 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: Jensen Huang says Nvidia will now be a frontier AI model company. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+### Jensen Huang says Nvidia will now be a frontier AI model company
+Jensen Huang announced Nvidia will now operate as a frontier AI model company, not just a supplier of the compute it runs on. The shift puts Nvidia in direct competition with the labs it currently sells GPUs to, integrating its own model development with its hardware platforms. Huang framed the move as controlling more of the AI stack rather than only the infrastructure layer. For developers, closer coupling between Nvidia's silicon and its models could reshape procurement and model choice. It also raises competitive questions for every frontier lab building on Nvidia hardware today, since their supplier is now a rival.
+[Source](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda) | [Discussion](https://news.ycombinator.com/item?id=51036170)
+
+### Open-source AI backers organize for a Washington fight
+Backers of open-source AI are organizing a coordinated lobbying push in Washington ahead of new model regulations. The coalition's argument is that restricted access to weights concentrates capability inside a handful of large labs and undermines outside scrutiny. They want open models treated at parity in any compliance framework rather than becoming the default exception. The effort marks a sharper, more political phase in the debate over AI governance, arriving as policymakers write rules covering training, distribution and misuse. If it lands, openness could be written into statute; if it backfires, open weights become a public policy fight.
+[Source](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) | [Discussion](https://news.ycombinator.com/item?id=51027595)
+
+### Neutrino-2 packs 26B reasoning parameters into 4.8 GB
+Fermion Research released Neutrino-2, a reasoning model carrying 26 billion parameters inside a 4.8 GB footprint. The compression is the point: it targets structured reasoning workloads while fitting hardware that would normally be far too small. That class of efficiency work increasingly decides which models reach laptops, edge boxes and single-GPU workstations rather than datacenters. For developers, a smaller reasoning model means cheaper agent inference and the option to run locally without sending data off-machine. How Neutrino-2 trades accuracy for size against larger models is the benchmark question worth watching.
+[Source](https://www.fermionresearch.com/research/neutrino-2/) | [Discussion](https://news.ycombinator.com/item?id=51033885)
+
+### OpenAI Codex refuses to compose original music
+OpenAI has updated Codex so it will no longer compose original music via MIDI, notation or code, per an issue thread on the project's GitHub. The restriction removes a standing capability from an otherwise broadly capable coding model, narrowing what it will do in creative domains that involve format-level music output. Developers relying on Codex for notation or MIDI generation must now look elsewhere. The change also reframes a familiar question: how much of a model's scope is a policy decision rather than a technical limit, and how visible those line-drawing choices are to people building on the API.
+[Source](https://github.com/openai/codex/issues/70477) | [Discussion](https://news.ycombinator.com/item?id=51042083)
+
+### DeepMind ships Gemini Titanium for frontier cyber defense
+Google DeepMind introduced Gemini Titanium, positioned as a frontier model aimed at cyber defense rather than general assistance. DeepMind's framing is speed: locating and triaging vulnerabilities faster than human analysts can keep up with, applying model reasoning to security workflows that are currently manual and slow. The post sits alongside DeepMind's separate work on real-time security oversight for AI agents, suggesting a two-sided strategy of protecting AI systems and using them to defend other systems. For security teams, the practical test is how Titanium handles real alert volume without excessive false positives.
+[Source](https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/)
+
+## Hidden Gems
+### peach-mitao/peach - Local-first media management
+Peach is a local-first video metadata scraper and media manager written in Python and React, aimed at people who would rather index their own library than hand it to a cloud service. It organizes a collection and pulls in accurate metadata so a large personal video archive becomes browsable rather than just a folder of files. Traction is striking: 16,191 stars in 4.2 months puts it at roughly 3,850 stars per month, unusual for self-hosted media tooling. The interesting engineering question is how well the scraper handles messy filenames across large libraries.
+[GitHub](https://github.com/peach-mitao/peach)
+
+### genspark-ai/genoffice - AI office suite with a CLI and agent skill
+GenOffice is a free, open-source office suite covering docs, sheets, slides, PDF, Markdown and HTML editors, with an AI agent built in. The distinguishing piece is the genoffice CLI and agent skill, letting Claude Code, Codex and Cursor create and edit real .docx, .xlsx and .pptx files locally with your own API key. It runs on macOS, Windows and Linux. At 15,887 stars after 4.8 months, about 3,290 per month, adoption suggests real appetite for an open alternative to cloud suites bolting AI onto document editing.
+[GitHub](https://github.com/genspark-ai/genoffice)
+
+### n8n-io/nod - Personal agent with its own computer
+Nod is n8n's open-source personal agent that runs on your own machine with the model you choose. Its pitch is concrete rather than abstract: it chases invoices, prepares your calls and cancels trials on real websites, asking before it acts. That approval step is the design decision worth noting, autonomy constrained by consent rather than blanket permission. The project reached 8,013 stars in 3.0 months, roughly 2,680 per month, showing the market for personal agents is real. The hard part, as with all browser agents, is reliability on sites never built for it.
+[GitHub](https://github.com/n8n-io/nod)
+
+### TencentCloud/Octop - Self-hosted multi-user, multi-agent assistant
+Octop, from TencentCloud, is a self-hosted AI assistant built around multi-user and multi-agent support rather than single-session chat. It ships as a Docker-deployed harness, which matters for teams that want agents inside their own network with a shared setup rather than per-person installs. With 13,986 stars in 5.6 months, about 2,504 per month, it has drawn steady attention for a self-hosted tool. The topics listed point at agent memory and harness design, both areas where self-hosting is a common requirement. Multi-user agent systems remain the harder architecture to get right.
+[GitHub](https://github.com/TencentCloud/Octop)
+
+### anomalyco/hex - Local voice dictation that talks to your tools
+Hex is local voice dictation for macOS, Windows and Linux, with MCP integration listed among its topics, meaning dictation output can reach the tools you already run rather than a single app. The appeal is privacy and latency: speech stays on the machine instead of going to a cloud transcription service. It has drawn 11,811 stars in 5.3 months, about 2,233 per month, which is a lot for a dictation utility. Dictation is an unglamorous category that local-first, MCP-aware tools are quietly remaking, one desktop at a time.
+[GitHub](https://github.com/anomalyco/hex)
+
+### HarnessMD/munder-difflin - Harness for building agent worlds
+Munder-Difflin is an agent-harness project for building custom worlds for Claude Code- and Codex-style agents, described as a local, multi-provider, open-source alternative. It targets agent orchestration and agent teams rather than single-agent chat, with 10,740 stars in 6.8 months, roughly 1,572 per month, and pushes as recent as today. The interesting technical ground is how it composes multiple providers inside one local harness instead of locking you to a vendor. Harnesses are becoming the layer where provider choice, tool access and orchestration meet, and this one leans into configurability.
+[GitHub](https://github.com/HarnessMD/munder-difflin)
+
+## Under-the-Radar Finds
+### codeWithNitish01/OpenUltron - A $0 voice assistant that drives your PC
+OpenUltron is a voice AI assistant for Windows and Android built on Stanford's OpenJarvis, pitched at $0: free API keys or a fully offline setup. Pilot mode lets the assistant drive a PC or phone, with a confirmation prompt before anything risky, a sensible design for computer-use agents. In just 0.9 months of age it has drawn 3,937 stars, roughly 4,439 per month. The claim worth stress-testing is that a genuinely usable computer-use assistant can run offline on consumer hardware; the traction suggests people want to try.
+[GitHub](https://github.com/codeWithNitish01/OpenUltron)
+
+### FrigadeHQ/yogurt - Private meeting notes with no bot
+Yogurt is private AI meeting notes that stay on your computer, with no meeting bot joining calls. It targets the obvious flaw in cloud notetakers: to summarize your meeting, someone else's server has to hear it. Yogurt runs on Mac, Windows and Linux and positions itself explicitly as an alternative to Granola, Otter and Fireflies. At 5,320 stars in 1.5 months, around 3,599 per month, the project is young but moving fast, which is what you would expect when a whole category's main complaint is data residency.
+[GitHub](https://github.com/FrigadeHQ/yogurt)
+
+### modelflare-ai/AnyModelBot - Desktop agent that aggregates model APIs
+AnyModelBot is a desktop AI agent that aggregates multiple model APIs behind one local client, and doubles as a local assistant for desktop, WeChat and Feishu bots. Its pitch is control: direct API connections rather than routing through a relay service, plus a way to check relay-station usage. In 1.9 months it has gathered 5,406 stars, about 2,789 per month, so the aggregation idea is landing. The product category, a single desktop surface for many providers, is getting crowded, and the differentiator here is control over where requests go.
+[GitHub](https://github.com/modelflare-ai/AnyModelBot)
+
+### totec448-spec/chat-on-steroids - Local MCP for ChatGPT
+Chat-on-steroids provides cross-platform local MCP capabilities for ChatGPT, with Chrome integration plus Goal, Compact and Resume features and durable multi-agent workflows. Its focus is the gap between a chat window and an agent that can hold a multi-step task together across sessions. It ships as a Chrome extension and Electron app, per its topics. The numbers are notable: 5,980 stars in 4.1 months, about 1,456 per month, with a push one day ago. MCP has become the interoperability layer of choice, and this is one of the busier attempts to retrofit it onto ChatGPT.
+[GitHub](https://github.com/totec448-spec/chat-on-steroids)
+
+## Fun Tech
+### 5.3 km of the Berlin Wall rebuilt in 3D, 1984 graffiti included
+A 5.3-kilometre stretch of the Berlin Wall has been rebuilt in 3D, complete with its 1984 graffiti as it stood during the Cold War. The project is a browser-based reconstruction rather than a documentary: you can move along the wall and see the painted panels at scale. It joins a growing set of web-native historical reconstructions, where the technical challenge is texture resolution, accurate geometry and the sheer data volume of an urban surface. Worth a look for anyone interested in how archival photographs and computer vision meet in public history work.
+[Source](https://mackgrenfell.com/berlin-wall) | [Discussion](https://news.ycombinator.com/item?id=51035998)
+
+### Four deadly diseases diagnosed in an hour from little blood
+A new diagnostic technique from the University of Notre Dame can identify four deadly diseases in about an hour from a small blood sample, the university reports. The attraction is throughput and access: work that normally takes days collapses into one visit, with a sample small enough to be practical. If it holds up outside the lab, this is the kind of advance that changes clinical pathways where patients do not return for follow-up results. Sensitivity figures and how the assay actually works are the details to watch.
+[Source](https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/) | [Discussion](https://news.ycombinator.com/item?id=51035653)
+
+### An Arm Hackintosh with a Metal driver for AMD RDNA3
+Jeff Geerling has documented an Arm-based Hackintosh running a Metal driver for AMD's RDNA3 GPUs, an unusual combination that goes against the grain of Apple silicon's design. The writeup covers the Thelio Astra hardware and the software work required to bring AMD graphics up under Apple's API on Arm, a path nobody officially supports. It is hobbyist engineering at its most instructive: driver compatibility, GPU bring-up and whether Metal can be made to behave outside Apple's own silicon. For anyone curious how much GPU support is really Apple's, this is the document.
+[Source](https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/) | [Discussion](https://news.ycombinator.com/item?id=51039008)
+
+### The hard problem of consciousness correlates with nothing
+An essay at Astral Codex Ten argues the hard problem of consciousness does not correlate with anything measurable, that the gulf between physical descriptions and subjective experience refuses to shrink as neuroscience advances. The piece tours competing framings and finds each failing to connect first-person experience to an observable quantity. It is less a claim that consciousness is unsolvable than a warning against borrowing the prestige of correlation studies, a useful brake for anyone thinking about what it would mean to build a conscious machine.
+[Source](https://www.astralcodexten.com/p/the-hard-problem-of-consciousness) | [Discussion](https://news.ycombinator.com/item?id=51030842)
+
+## Stock Watch
+### Session read
+A flat session: SBIN, UNIONBANK and HDFCNIFBAN barely moved, JIOFIN and ICICIB22 slipped under 0.7 percent, while the gold ETFs were the only real gainers, GROWWGOLD up 1.08 percent and TATAGOLD up 1.25 percent.
+SBIN.NS 1092.00 (+0.02%) | NTPCGREEN.NS 79.02 (-0.13%) | UNIONBANK.NS 196.44 (-0.16%) | JIOFIN.NS 203.10 (-0.68%) | GROWWGOLD.NS 12.17 (+1.08%) | TATAGOLD.NS 12.13 (+1.25%) | HDFCNIFBAN.NS 64.88 (+0.12%) | ICICIB22.NS 116.47 (-0.70%)
+
+
 ## Daily Tech Digest, 2026-12-24: Moonshot Kimi 3.2 Flash Released
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2026-12-24.html
 # Daily Tech Digest, 2026-12-24: Moonshot Kimi 3.2 Flash Released
