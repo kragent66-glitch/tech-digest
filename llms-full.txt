@@ -1,5 +1,99 @@
 # Tech Digest - Full Text
 
+## Daily Tech Digest, 2027-01-02: River-1-Base model launches with 2.66 trillion parameters
+Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2027-01-02.html
+# Daily Tech Digest, 2027-01-02: River-1-Base model launches with 2.66 trillion parameters
+
+Today's edition carries 20 sourced items across 5 sections - AI and machine learning news, hidden gems, under-the-radar repositories and fun tech. Leading the news: River-1-Base model launches with 2.66 trillion parameters. Every item below carries its own source link, and the repo cards are drawn from a vetted list rather than from whatever trended.
+
+## AI & ML News
+### River-1-Base model launches with 2.66 trillion parameters
+River-1-Base has arrived as a massive 2.66 trillion-parameter open-weight model, setting a new benchmark for open-access AI capabilities. Released by River, this model aims to provide frontier-level performance for developers and researchers who require transparency and control over their infrastructure. By utilizing an open-weight architecture, it facilitates deeper integration and fine-tuning, moving away from closed-system black boxes. Early evaluations suggest competitive parity with current market-leading models, particularly in reasoning tasks and complex coding scenarios. Its release represents a significant shift, challenging the dominance of proprietary models by offering comparable scale and flexibility for specialized deployment in high-demand enterprise environments.
+[Source](https://river.ai/river-1-base) | [Discussion](https://news.ycombinator.com/item?id=51136885)
+
+### Microsoft releases TRELLIS.3 for advanced structural AI modeling
+Microsoft has released TRELLIS.3, an advanced framework designed to enhance structural AI modeling. The new release focuses on improving geometric modeling efficiency, allowing for more precise representation of complex 3D structures and relational data architectures. Developers can now utilize the platform to optimize inference speed and reduce memory consumption significantly, which is critical for real-time 3D rendering and simulation applications. The update introduces refined integration with major GPU architectures, ensuring broader compatibility and better scaling across various enterprise workflows. As structural demand in AI grows, TRELLIS.3 offers a robust solution for engineers building high-fidelity physical AI and spatial computing tools.
+[Source](https://microsoft.github.io/TRELLIS.3/) | [Discussion](https://news.ycombinator.com/item?id=51148915)
+
+### Hugging Face debuts Agentic Resource Discovery 1.0 and Banyan
+Hugging Face has introduced Agentic Resource Discovery 1.0, paired with Banyan, a new protocol to bridge the gap between AI agents and the world’s fragmented open data sources. Banyan acts as an intermediary, standardizing data access across disparate repositories and enabling agents to query, parse, and utilize real-world datasets more effectively. This launch addresses the chronic issue of agentic isolation, allowing models to operate on live, external information without needing extensive proprietary training. By providing a unified interface for data retrieval, it empowers developers to build autonomous systems that can dynamically adapt to changing environments using the latest available data.
+[Source](https://huggingface.co/blog/agentic-resource-discovery)
+
+### LiquidAI boosts performance with LFM3 and DFlash2 drafters
+LiquidAI has unveiled the LFM3, significantly optimized for laptop and mobile deployment with the introduction of DFlash2 drafters. This performance leap enables models to run up to 4.5 times faster on consumer hardware, reducing the reliance on massive cloud-based inference servers. The DFlash2 architecture intelligently manages compute load, balancing high-fidelity generation with local resource constraints. This optimization is a pivotal advancement for privacy-focused AI applications, enabling powerful local agents to function autonomously on edge devices without sacrificing speed or reasoning capabilities. The release represents a major step towards efficient, ubiquitous AI that operates entirely within the user's personal computing ecosystem.
+[Source](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)
+
+### IBM launches Granite Switch 4.1.2 for dynamic model switching
+IBM has launched Granite Switch 4.1.2, a sophisticated model-switching capability designed to augment frontier AI models with specialized expertise. This architecture allows developers to dynamically route tasks to the most suitable sub-models based on domain-specific requirements, such as code generation or analytical reasoning. By leveraging modular switching, Granite Switch 4.1.2 improves overall efficiency while maintaining high accuracy in complex, multi-stage workflows. It addresses the trade-off between model size and performance by allowing for a lean, highly specialized execution path. This modular approach is particularly effective for enterprise deployments where task-specific precision and low-latency inference are essential operational requirements.
+[Source](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2)
+
+## Hidden Gems
+### ZSeven-W/op-studio - AI-native editor for vector design
+OP Studio, previously known as OpenPencil, has emerged as a powerful, open-source AI-native editor for vector design and 3D prototyping. Built on a foundation of Rust and Jian, it offers robust capabilities for developing editable 3D scenes and complex vector layouts. The platform features an integrated Model Context Protocol (MCP) server, allowing for direct AI interaction, alongside native GLB export capabilities. With 8,195 stars and a rapid velocity of 782 monthly additions over 10.5 months, it has attracted significant developer attention. It is ideal for creative professionals and engineers looking for a high-performance, open-source environment for rapid prototyping and AI-driven 3D workflows.
+[GitHub](https://github.com/ZSeven-W/op-studio)
+
+### chaitin/PandaWiki - AI-driven knowledge management
+PandaWiki provides a powerful, open-source knowledge management system driven by advanced large language models. Designed for teams that need to construct intelligent documentation, FAQ systems, and technical blogs, it leverages AI to automate content generation, search, and intelligent question-answering. The platform allows users to tap into the capabilities of LLMs to maintain up-to-date and searchable knowledge bases. With a strong traction of 10,720 stars and a velocity of 547 stars per month over 19.6 months, it is a proven tool for organizations focusing on structured, AI-assisted information management. It simplifies the transition from raw documentation to intelligent, queryable internal knowledge hubs.
+[GitHub](https://github.com/chaitin/PandaWiki)
+
+### macro-inc/macro - Unified workspace with AI memory
+Macro is a comprehensive, unified workspace that integrates communication, documentation, tasks, and CRM into one ecosystem linked by shared AI memory. By centralizing email, chat, and task management, it enables teams to maintain context across all work streams, ensuring that information is always accessible and actionable. Its shared AI memory allows the system to recall interactions and data points across disparate platforms seamlessly. Boasting 7,322 stars and a velocity of 531 stars per month over 13.8 months, Macro is tailored for modern, distributed teams that require high operational cohesion and unified intelligence to manage projects and internal workflows efficiently.
+[GitHub](https://github.com/macro-inc/macro)
+
+### CodebuffAI/freebuff - Unlimited AI coding agent
+Freebuff is a widely adopted, unlimited AI coding agent designed for desktop, terminal, and browser environments. It provides developers with comprehensive support for full-stack application development, autonomous debugging, and automated deployment processes. Equipped with 'Buffy,' a personal AI assistant, it streamlines the software lifecycle by integrating directly into existing terminal workflows and development environments. The project is highly popular, with 15,326 stars and a solid velocity of 514 stars per month over 29.8 months. Freebuff is an essential tool for developers seeking an autonomous, open-source agent to increase productivity without the limitations or costs often associated with mainstream, enterprise-grade coding tools.
+[GitHub](https://github.com/CodebuffAI/freebuff)
+
+### NVIDIA/skills - Advanced agent skills and plugins
+NVIDIA has released a specialized library of Agent Skills and plugins designed to enhance existing coding agents like Claude Code and Codex. This toolkit enables these agents to execute complex, end-to-end workflows including Physical AI, robotics, simulation, and CUDA acceleration. By integrating these skills, developers can extend the functionality of their coding agents to bridge the gap between digital code and real-world implementation. With 4,690 stars and a velocity of 459 stars per month over 10.2 months, it is becoming a critical resource for engineers tasked with building next-generation AI-driven physical systems and robotics platforms within complex industrial environments.
+[GitHub](https://github.com/NVIDIA/skills)
+
+### codexu/note-gen - AI-powered local note organizer
+Note-gen is a local-first, AI-powered Markdown application that automates the organization and refinement of scattered notes. By prioritizing capture and focusing on later organization, it uses LLMs to convert raw, disparate records into structured, clear, and actionable documentation. This local-first approach ensures user data privacy and control while leveraging AI for intelligence. The project has garnered substantial interest, with 13,187 stars and a velocity of 457 stars per month over 28.9 months. It is perfectly suited for researchers, writers, and knowledge workers who require a flexible, private, and AI-augmented platform to manage their personal or professional knowledge base.
+[GitHub](https://github.com/codexu/note-gen)
+
+## Under-the-Radar Finds
+### GuqierMcl/MailX - Local-first AI email client
+MailX is a local-first, AI-native email client designed to be lightweight, fast, and highly efficient. By unifying multiple inboxes into a single interface, it simplifies email management while utilizing AI to prioritize and organize messages. The local-first architecture ensures that user data remains on their device, providing both privacy and offline functionality. With 1,532 stars and a velocity of 583 stars per month over just 2.6 months, it is growing rapidly. MailX is for users who want a streamlined, intelligent, and private email experience that removes the clutter and complexity associated with traditional, browser-based, or heavy-duty email clients.
+[GitHub](https://github.com/GuqierMcl/MailX)
+
+### Pinvou/pinvou-agent - Desktop AI automation agent
+Pinvou-agent is an open-source desktop AI agent platform designed to execute complex tasks involving local files, tools, knowledge bases, and multi-step workflows. It is built to bridge the gap between AI reasoning and actionable deliverables, allowing users to automate daily operational tasks directly from their desktop. With 2,948 stars and a velocity of 554 stars per month over 5.3 months, it is rapidly establishing itself as a versatile productivity tool. It is ideal for power users and developers who need an extensible, agentic solution to handle data manipulation, workflow automation, and file management without complex configuration or external cloud dependencies.
+[GitHub](https://github.com/Pinvou/pinvou-agent)
+
+### opensec-git/Pi-Bolt - High-performance AOT coding agent
+Pi-Bolt is an ahead-of-time (AOT) compiled coding agent that provides native, high-performance execution. By removing the need for Node.js at runtime, it is 10 times faster to start, using 7 times less CPU and 4.5 times less memory than previous versions. It runs natively on Linux, macOS, Windows, ARM64, and even Android via Termux, making it incredibly portable. With 1,375 stars and a velocity of 455 stars per month over 3.0 months, it is highly optimized for performance-constrained environments. Pi-Bolt is designed for engineers who demand maximum efficiency and minimal resource footprints from their AI coding assistants across any platform.
+[GitHub](https://github.com/opensec-git/Pi-Bolt)
+
+### Helvesec/rmux - Universal Rust CLI multiplexer
+Rmux is a universal Rust-based multiplexer equipped with a typed SDK that enables developers to drive any CLI or TUI application directly from their own code. It simplifies the orchestration of terminal-based tools by providing a stable, programmatic interface for automation and interaction. Being native on Linux, macOS, and Windows, it provides cross-platform consistency for terminal-driven workflows. With 2,739 stars and a velocity of 359 stars per month over 7.6 months, it is a focused tool for CLI enthusiasts. Rmux is essential for building complex terminal-based systems, monitoring agents, or any automated pipeline that requires interaction with command-line tools.
+[GitHub](https://github.com/Helvesec/rmux)
+
+## Fun Tech
+### localhost subdomains improve local development
+Localhost subdomains allow developers to easily manage isolated development environments on their local machines. Instead of relying on complex port configurations or manual host file edits, developers can use automated wildcard subdomains to point traffic to specific services. This technique simplifies the development of web applications, particularly those requiring distinct domains for API services, frontend applications, and authentication endpoints. It streamlines the local development process, making it significantly easier to mirror production environments, debug cross-domain issues, and maintain clean, manageable local network configurations. The approach is a simple, highly effective productivity tip for any web developer working on complex, multi-service architectures.
+[Source](https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/)
+
+### Toy phone found with hidden spyware
+A toy phone recently sold on Amazon has been discovered to contain a hidden, unauthorized program designed to 'phone home' by checking in and sending text messages without user knowledge. This incident highlights critical vulnerabilities in the software supply chain of consumer electronics, especially those intended for children. The program bypasses standard security measures to communicate with remote servers, raising serious privacy and safety concerns. Security researchers are now warning consumers to be hyper-aware of the smart devices they introduce into their homes, emphasizing the need for stricter regulation and better security audits for all internet-connected devices, regardless of their intended purpose.
+[Source](https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home)
+
+### 1931 Joy of Cooking released as ePub
+The 1931 edition of the 'Joy of Cooking' is now available in a professionally formatted ePub version, ready for reading on phones and e-readers. This classic culinary resource has been preserved and made accessible through the efforts of the Internet Archive, ensuring that historical cooking knowledge remains available in modern, convenient formats. The digitization process maintains the integrity of the original text while providing improved navigation and search functionality. This release serves as a valuable resource for culinary historians, home cooks, and collectors who wish to preserve and explore the traditional recipes and methods that have shaped modern cooking practices for generations.
+[Source](https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/)
+
+### Public Domain Day 2027 celebrated
+January 1, 2027, marks the official Public Domain Day, celebrating a significant expansion of works entering the public domain. This year, a wide range of literature, music, and art has become freely accessible for the public to adapt, share, and build upon. The transition of these works into the public domain enriches the collective cultural heritage and provides creators with an expanded library of foundational content. Organizations like Standard Ebooks continue to play a crucial role in curating and disseminating these works, ensuring they are preserved and easily accessible in modern digital formats for everyone to enjoy and use freely.
+[Source](https://standardebooks.org/blog/public-domain-day-2027)
+
+### Chongqing captured in cyberpunk 35mm photography
+Chongqing is captured in a stunning collection of cyberpunk-themed photography shot on 35mm film. The series highlights the unique, vertical architecture of the city, perfectly capturing the futuristic and gritty aesthetic that defines the cyberpunk genre. By using traditional 35mm film, the photographer emphasizes the texture, lighting, and authentic detail of Chongqing's dense, multi-layered environment. The images provide a fresh, artistic perspective on a city already famous for its sci-fi appearance. This collection is a visual testament to how traditional photography methods can still capture the most modern, futuristic urban landscapes, offering a deep, immersive experience of city life.
+[Source](https://shellzine.net/chongqing-on-cyberpunk-35mm/)
+
+## Stock Watch
+The market session showed mixed results: NTPCGREEN, JIOFIN, and HDFCNIFBAN gained slightly, while SBIN and UNIONBANK faced minor declines. Gold-related indices showed marginal growth, reflecting overall stable sentiment across the monitored financial instruments.
+
+
 ## Daily Tech Digest, 2027-01-01: ChatGPT Desktop application reportedly bypasses privacy settings
 Source: https://kragent66-glitch.github.io/tech-digest/posts/digest/2027-01-01.html
 # Daily Tech Digest, 2027-01-01: ChatGPT Desktop application reportedly bypasses privacy settings
